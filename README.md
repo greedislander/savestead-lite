@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="Savestead" width="120"></p>
+
 # Savestead Lite
 
 A save system for Godot 4: one slot, one profile, one backup, and the
