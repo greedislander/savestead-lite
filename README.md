@@ -11,6 +11,9 @@ one profile and one backup; everything else below is included.
 
 ![Save Inspector in the Godot editor](addons/save_slots/docs/images/save-inspector.webp)
 
+**Download:** [Savestead Lite 1.0 (.zip)](https://github.com/youssefkml/savestead-lite/releases/tag/v1.0)
+— or clone this repo and open it in Godot to play the demo first.
+
 ## What you get
 
 - Save points (`SavePoint2D` / `SavePoint3D`), checkpoints and respawn
@@ -68,8 +71,8 @@ and every node is pictured in
 
 `savestead_demo/` is a small playable game (Sunny Vale) with a menu,
 continue, pause, settings and autosave, built mostly from Savestead
-nodes. Open `savestead_demo/demo.tscn` and play it, or read the scenes
-to see how the pieces connect.
+nodes. Clone this repo, open the project in Godot and press play, or
+read the scenes to see how the pieces connect.
 
 It sits outside `addons/` on purpose. Delete the folder when you are
 done with it; nothing else depends on it.
