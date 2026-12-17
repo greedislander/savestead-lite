@@ -2,12 +2,19 @@ extends "res://savestead_demo/scripts/ui/screen_base.gd"
 ## Main menu screen. Buttons are wired to these signals in
 ## main_menu.tscn; game.gd decides what each one does.
 
+@warning_ignore("unused_signal")
 signal continue_pressed
+@warning_ignore("unused_signal")
 signal new_game_pressed
+@warning_ignore("unused_signal")
 signal slots_pressed
+@warning_ignore("unused_signal")
 signal profile_pressed
+@warning_ignore("unused_signal")
 signal settings_pressed
+@warning_ignore("unused_signal")
 signal help_pressed
+@warning_ignore("unused_signal")
 signal quit_pressed
 
 @onready var continue_button: Button = $Center/Panel/VBox/Buttons/ContinueButton

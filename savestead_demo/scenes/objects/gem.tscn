@@ -59,6 +59,7 @@ autoplay = &"sparkle"
 [node name="HideWhenCollected" type="Node" parent="BrightGem"]
 editor_description = "SaveFlagWatcher: hides BrightGem when this gem's flag is set. Flag is copied from the Gem root export by gem.gd."
 script = ExtResource("7_watcher")
+flag = "lantern_1"
 when_met = 2
 when_not_met = 1
 
@@ -74,6 +75,7 @@ modulate = Color(0.54, 0.59, 0.64, 0.45)
 [node name="ShowGhostWhenCollected" type="Node" parent="CollectedGhost"]
 editor_description = "SaveFlagWatcher: shows the grey ghost when this gem's flag is set."
 script = ExtResource("7_watcher")
+flag = "lantern_1"
 when_met = 1
 when_not_met = 2
 

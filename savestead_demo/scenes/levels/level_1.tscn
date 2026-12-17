@@ -686,20 +686,50 @@ uuid = "de00a001-0000-4000-8000-000000000012"
 position = Vector2(352, 456)
 flag = "lantern_1"
 
+[node name="HideWhenCollected" parent="Collectibles/Gems/Gem1/BrightGem" index="2"]
+flag = "lantern_1"
+
+[node name="ShowGhostWhenCollected" parent="Collectibles/Gems/Gem1/CollectedGhost" index="1"]
+flag = "lantern_1"
+
 [node name="Gem2" parent="Collectibles/Gems" instance=ExtResource("gem")]
 position = Vector2(576, 368)
+flag = "lantern_2"
+
+[node name="HideWhenCollected" parent="Collectibles/Gems/Gem2/BrightGem" index="2"]
+flag = "lantern_2"
+
+[node name="ShowGhostWhenCollected" parent="Collectibles/Gems/Gem2/CollectedGhost" index="1"]
 flag = "lantern_2"
 
 [node name="Gem3" parent="Collectibles/Gems" instance=ExtResource("gem")]
 position = Vector2(288, 280)
 flag = "lantern_3"
 
+[node name="HideWhenCollected" parent="Collectibles/Gems/Gem3/BrightGem" index="2"]
+flag = "lantern_3"
+
+[node name="ShowGhostWhenCollected" parent="Collectibles/Gems/Gem3/CollectedGhost" index="1"]
+flag = "lantern_3"
+
 [node name="Gem4" parent="Collectibles/Gems" instance=ExtResource("gem")]
 position = Vector2(864, 456)
 flag = "lantern_4"
 
+[node name="HideWhenCollected" parent="Collectibles/Gems/Gem4/BrightGem" index="2"]
+flag = "lantern_4"
+
+[node name="ShowGhostWhenCollected" parent="Collectibles/Gems/Gem4/CollectedGhost" index="1"]
+flag = "lantern_4"
+
 [node name="Gem5" parent="Collectibles/Gems" instance=ExtResource("gem")]
 position = Vector2(1056, 368)
+flag = "lantern_5"
+
+[node name="HideWhenCollected" parent="Collectibles/Gems/Gem5/BrightGem" index="2"]
+flag = "lantern_5"
+
+[node name="ShowGhostWhenCollected" parent="Collectibles/Gems/Gem5/CollectedGhost" index="1"]
 flag = "lantern_5"
 
 [node name="Crates" type="Node2D" parent="."]

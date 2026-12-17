@@ -2,7 +2,9 @@ extends "res://savestead_demo/scripts/ui/screen_base.gd"
 ## Help / Confirm / Win screens share this tiny script: they only
 ## report button presses and let game.gd fill their labels.
 
+@warning_ignore("unused_signal")
 signal primary_pressed
+@warning_ignore("unused_signal")
 signal secondary_pressed
 
 @onready var title_label: Label = $Center/Panel/VBox/Title

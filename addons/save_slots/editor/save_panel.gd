@@ -3628,11 +3628,16 @@ func _retry_data_fill(data: Dictionary) -> void:
 
 ## Readable row label for the data table. The saved key itself never
 ## changes (metadata path keeps it); only what the row shows does.
-## Node-state entries are keyed "uuid::<uuid>" in the save — one per
-## saved node (a cherry's collected flag, a crate's position, the
-## player's position) — so the row shows the node's scene name instead
-## of the raw UUID, with the full key kept in the tooltip.
-func _data_row_display_name(name: String, path: Array) -> String:
+## Node-state entries are keyed "uuid::<uuid>" and world entities by
+## bare "<uuid>" — one per saved node/entity (a cherry's collected
+## flag, a crate's position, the player's position) — so the row shows
+## the node's scene name instead of the raw UUID, with the full key
+## kept in the tooltip. Names resolve dynamically for any project:
+## a stored display name on the record first, then the scene scan
+## (uuid -> Parent/NodeName from the user's own .tscn files), then
+## the record's scene file name. Unknown ids get a short clean label,
+## never the raw UUID.
+func _data_row_display_name(name: String, path: Array, value: Variant = null) -> String:
 	if path.size() == 1:
 		match name:
 			"states":
@@ -3641,21 +3646,114 @@ func _data_row_display_name(name: String, path: Array) -> String:
 				return "Flags"
 			"custom":
 				return "Custom data"
+			"extra":
+				return "Extra data"
 			"spawned":
 				return "Spawned nodes"
 			"world_state":
 				return "World state"
+			"respawn":
+				return "Respawn point"
+			"scene":
+				return "Scene"
+			"timestamp":
+				return "Saved at"
+			"playtime":
+				return "Play time"
+			"completion":
+				return "Completion"
+			"summary":
+				return "Summary"
+			"profile":
+				return "Profile"
+			"slot_index":
+				return "Slot"
+			"version":
+				return "Game version"
+			"app_version":
+				return "App version"
+			"format":
+				return "Format"
+			"format_version":
+				return "Format version"
+			"sync":
+				return "Sync"
+			"utc_bias_minutes":
+				return "Time zone offset (minutes)"
 		return name
-	if str(path[0]) in ["states", "world_state", "node_data", "spawned"]:
-		if name.begins_with("uuid::"):
-			var uuid := name.substr(6)
-			var names := _uuid_node_name_map()
-			if names.has(uuid):
-				return str(names[uuid])
-			return "Saved node …%s" % uuid.substr(maxi(0, uuid.length() - 6))
-		if name.begins_with("global::"):
-			return name.substr(8)
+	if path.size() == 2 and str(path[0]) == "world_state":
+		match name:
+			"entities":
+				return "Entities"
+			"regions":
+				return "Regions"
+			"relationships":
+				return "Relationships"
+			"tombstones":
+				return "Deleted entities"
+			"current_region":
+				return "Current region"
+			"version":
+				return "World format version"
+	var uuid := ""
+	if name.begins_with("uuid::"):
+		uuid = name.substr(6)
+	elif _is_uuid_like(name):
+		uuid = name
+	if uuid != "":
+		var names := _uuid_node_name_map()
+		if names.has(uuid):
+			return str(names[uuid])
+		var stored := _stored_record_name(value)
+		if stored != "":
+			return stored
+		var kind := "Saved entity" if str(path[0]) in ["world_state", "spawned"] else "Saved node"
+		if str(path[0]) == "sync":
+			kind = "Device"
+		return "%s \u2026%s" % [kind, uuid.substr(maxi(0, uuid.length() - 6))]
+	if name.begins_with("global::"):
+		return name.substr(8)
 	return name
+
+
+## True for a bare UUID-shaped key (8-4-4-4-12 hex), whatever section
+## it sits in, so no raw UUID is ever a primary row label.
+static func _is_uuid_like(text: String) -> bool:
+	if text.length() != 36:
+		return false
+	for i in text.length():
+		var c := text[i]
+		if i in [8, 13, 18, 23]:
+			if c != "-":
+				return false
+		elif not (c in "0123456789abcdefABCDEF"):
+			return false
+	return true
+
+
+## A friendly name stored on the record itself (any project may set
+## one), or the base name of its scene file. Empty when neither exists.
+static func _stored_record_name(value: Variant) -> String:
+	if typeof(value) != TYPE_DICTIONARY:
+		return ""
+	var record: Dictionary = value
+	for field in ["display_name", "entity_name", "label", "name"]:
+		var stored := str(record.get(field, "")).strip_edges()
+		if stored != "" and not _is_uuid_like(stored):
+			return stored
+	var parent_path := str(record.get("parent", "")).strip_edges()
+	if parent_path != "":
+		var parts := parent_path.split("/", false)
+		if parts.size() >= 2:
+			return "%s/%s" % [parts[parts.size() - 2], parts[parts.size() - 1]]
+		if parts.size() == 1:
+			return parts[0]
+	var scene := str(record.get("scene", record.get("scene_path", ""))).strip_edges()
+	if scene != "":
+		var base := scene.get_file().get_basename()
+		if base != "":
+			return base
+	return ""
 
 
 ## uuid -> "Parent/NodeName" for every node carrying a uuid property in
@@ -3734,8 +3832,53 @@ func _fill_data_tree(data: Dictionary) -> void:
 	container.set_selectable(1, false)
 	container.set_selectable(2, false)
 	var budget := {"left": DATA_NODE_LIMIT, "cut": false, "deep": false}
+	# The user's own data first, under friendly section names; empty
+	# sections are hidden. Everything Savestead manages itself
+	# (format, versions, timestamps, sync, profile/slot bookkeeping)
+	# sits in one collapsed group at the bottom, so the two are never
+	# mixed. Saved keys and editing paths are unchanged.
+	var user_sections := ["states", "flags", "custom", "extra", "world_state", "spawned", "respawn"]
+	var shown_user := 0
+	for key in user_sections:
+		if data.has(key) and not _is_empty_container(data[key]):
+			_add_data_rows(container, data[key], key, 0, budget, [key])
+			shown_user += 1
+	var managed_keys: Array = []
 	for key in _sorted_keys(data):
-		_add_data_rows(container, data[key], str(key), 0, budget, [key])
+		var key_name := str(key)
+		if key_name in user_sections:
+			continue
+		# A non-empty dictionary section Savestead does not know is a
+		# custom section the game registered: it is user data.
+		if typeof(data[key]) == TYPE_DICTIONARY and not _is_empty_container(data[key]) and not (key_name in ["sync"]):
+			_add_data_rows(container, data[key], key_name, 0, budget, [key])
+			shown_user += 1
+		else:
+			managed_keys.append(key)
+	if shown_user == 0:
+		var empty_note := _data_tree.create_item(container)
+		if empty_note != null:
+			empty_note.set_text(0, "No saved data yet.")
+			empty_note.set_custom_color(0, Color(1, 1, 1, 0.45))
+			empty_note.set_metadata(0, {"note": true})
+			empty_note.set_selectable(1, false)
+			empty_note.set_selectable(2, false)
+	if not managed_keys.is_empty():
+		var info := _data_tree.create_item(container)
+		if info != null:
+			info.set_text(0, "Save info \u2014 managed by Savestead")
+			info.set_text(1, "{%d}" % managed_keys.size())
+			info.set_text(2, "Info")
+			info.set_icon(0, _icon_any(["Folder"]))
+			info.set_icon_modulate(0, _folder_color())
+			info.set_custom_color(2, Color(1, 1, 1, 0.45))
+			info.set_tooltip_text(0, "Save info \u2014 managed by Savestead\nFormat, versions, time, profile and sync bookkeeping. Your own data is in the sections above.")
+			info.set_metadata(0, {"root": true})
+			info.set_selectable(1, false)
+			info.set_selectable(2, false)
+			for key in managed_keys:
+				_add_data_rows(info, data[key], str(key), 1, budget, [key])
+			info.collapsed = true
 	var note := PackedStringArray()
 	if bool(budget["cut"]):
 		note.append("Display limit reached: only the first %d entries are shown and the rest are not displayed here. Export JSON includes the complete save." % DATA_NODE_LIMIT)
@@ -3755,7 +3898,7 @@ func _add_data_rows(parent: TreeItem, value: Variant, name: String, depth: int, 
 		# Creation refused — skip this row (and its children)
 		# rather than calling set_text on null.
 		return
-	var display_name := _data_row_display_name(name, path)
+	var display_name := _data_row_display_name(name, path, value)
 	item.set_text(0, display_name)
 	item.set_text(1, _cell_value(value))
 	item.set_text(2, type_string(typeof(value)))
@@ -3783,6 +3926,8 @@ func _add_data_rows(parent: TreeItem, value: Variant, name: String, depth: int, 
 	if is_dict:
 		var d: Dictionary = value
 		for key in _sorted_keys(d):
+			if path.size() == 1 and str(path[0]) == "world_state" and (str(key) == "version" or (typeof(d[key]) in [TYPE_DICTIONARY, TYPE_ARRAY] and _is_empty_container(d[key])) or (typeof(d[key]) == TYPE_STRING and str(d[key]) == "")):
+				continue
 			var child_path := path.duplicate(true)
 			child_path.append(key)
 			_add_data_rows(item, d[key], str(key), depth + 1, budget, child_path)

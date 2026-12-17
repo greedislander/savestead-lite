@@ -6,8 +6,13 @@ extends "res://savestead_demo/scripts/ui/screen_base.gd"
 ## live editing is an editor feature — open the Savestead panel's
 ## Live tab while this demo runs (see How to Play).
 
+@warning_ignore("unused_signal")
 signal resume_pressed
+@warning_ignore("unused_signal")
 signal load_pressed
+@warning_ignore("unused_signal")
 signal slots_pressed
+@warning_ignore("unused_signal")
 signal settings_pressed
+@warning_ignore("unused_signal")
 signal quit_menu_pressed

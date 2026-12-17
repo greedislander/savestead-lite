@@ -683,11 +683,14 @@ providers, same encryption.
 - A Setup Wizard for first-run configuration, and a Savestead panel
   with Save Inspector (slots, profiles, backups, Trash), Live data
   editing with undo and change review, Logs, and Project Check.
-- In the Save Inspector, saved node states show the node's scene
-  name (for example `Cherry1/SaveCherryCollected`) instead of the
-  raw `uuid:…` key; sections read Node states / Flags / Custom
-  data. The saved key is unchanged and shown in the row tooltip,
-  and searching by UUID still finds the row.
+- In the Save Inspector, saved nodes and world entities show their
+  scene name (for example `Cherry1/SaveCherryCollected`) instead of
+  a raw UUID, whatever the project names them. Your own data comes
+  first (Node states / Flags / Custom data / World state / Spawned
+  nodes, empty sections hidden); format, versions, time, profile
+  and sync bookkeeping sit in one collapsed "Save info — managed
+  by Savestead" group. Saved keys are unchanged, shown in row
+  tooltips, and searching by UUID still finds the row.
 - Right-click a profile in the Save Inspector to switch, rename or
   delete it, with the option to purge its save files.
 - Settings grouped in Project Settings, the everyday ones shown by default and the rest behind

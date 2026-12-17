@@ -8,8 +8,11 @@ extends "res://savestead_demo/scripts/ui/screen_base.gd"
 ## needs no forwarding — the level reads the setting itself. The
 ## save-folder row is two SaveFolderButton nodes, no code at all.
 
+@warning_ignore("unused_signal")
 signal back_pressed
+@warning_ignore("unused_signal")
 signal volume_changed(value: float)
+@warning_ignore("unused_signal")
 signal fullscreen_toggled(on: bool)
 
 @onready var volume_slider: HSlider = $Center/Panel/VBox/VolumeRow/VolumeSlider

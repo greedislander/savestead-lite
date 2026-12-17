@@ -6,6 +6,7 @@ extends Control
 ## custom data / flags in the level. Toasts are separate (toast.tscn,
 ## owned by game.gd) so they also show over the menu.
 
+@warning_ignore("unused_signal")
 signal pause_pressed
 
 @onready var hearts: Array = $TopBar/HeartsPill/Row/Hearts.get_children()

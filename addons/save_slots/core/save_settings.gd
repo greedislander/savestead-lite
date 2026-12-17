@@ -12,8 +12,12 @@ extends RefCounted
 ## is_signed()). A stale `protect_saves` value left in an old
 ## project.godot is ignored; turn protection off with encrypt_saves /
 ## sign_saves instead.
-## Lite saves on this computer only. Cloud and Steam sync are part of
-## the Full edition and are not included in this build.
+## - `storage_mode` values: the two unimplemented modes were
+## removed from the list, and "Platform cloud (Steam)" is value 2
+## backed by the real GodotSteam bridge (core/
+## save_steam_cloud.gd). 0 = This computer only, 1 = Player's own cloud
+## folder, 2 = Platform cloud (Steam). Values are stable and are never
+## remapped. There is no Savestead-hosted cloud backend.
 ## - Numeric limits are internal constants (backup_count 0-10 is the one
 ##   setting): max_entities 1,000,000, max_decode_items
 ## 64,000,000 (= entities x 64), max_save_bytes 64 MB, max_depth 32,

@@ -388,7 +388,16 @@ func _register_settings() -> void:
 	# constant. A project that still has any of the three stored in
 	# project.godot is silently ignored — nothing reads them anymore, so no
 	# error or warning is printed for the stale values.
-	# Lite saves locally. Cloud/Steam storage is Full-edition only.
+	# modes 1 (Platform cloud / Steam Auto-Cloud) and 3 (Platform
+	# SDK) were listed but never implemented — only the folder for mode 2 was
+	# ever used. merge the Steam Cloud bridge (core/
+	# save_steam_cloud.gd) gave "Platform cloud" a real implementation, so
+	# it returns as mode 2 — "Platform cloud (Steam)" — while the SDK mode
+	# stays removed. 0 = This computer only, 1 = Player's own cloud folder,
+	# 2 = Platform cloud (Steam, experimental, via the GodotSteam bridge; local mirror
+	# when Steam is absent). Values 0/1/2 are stable in 1.0 and are
+	# never remapped: an earlier pre-release migration ran on every
+	# editor start and downgraded a chosen 1 -> 0 and 2 -> 1 .
 	# one shared-data file per profile instead of a
 	# single global.sav shared by every profile. Default false = the old
 	# shared file, as before.
