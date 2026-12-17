@@ -3,9 +3,9 @@
 A save system for Godot 4: one slot, one profile, one backup, and the
 editor tools to see what is actually in the save.
 
-This is the free edition of Savestead. It is a complete save system for
-a small game, not a trial that stops working. The limits are one slot,
-one profile and one backup; everything else below is included.
+The free edition of Savestead. A complete save system for a small
+game, not a trial. The only limits are one slot, one profile and one
+backup.
 
 ![Sunny Vale, the included demo](addons/save_slots/docs/images/demo-gameplay.png)
 
@@ -23,10 +23,9 @@ one profile and one backup; everything else below is included.
 - A settings menu: volumes, fullscreen, V-Sync, key rebinding
 - Save Inspector panel in the editor, so you can read a save without
   running the game
-- AES-256 encryption, HMAC signing, checksums and crash recovery.
-  If a save file is damaged, the backup is restored instead of the
-  player losing everything
-- Deleted saves go to a trash folder first, so a misclick is undoable
+- Encryption, signing and crash recovery: a damaged save falls back
+  to the backup instead of losing the player's progress
+- Deleted saves go to a trash folder first
 
 ## Install
 
@@ -90,10 +89,8 @@ done with it; nothing else depends on it.
 | Live editor and debugger | — | Yes |
 | Price | Free, MIT | $15 |
 
-The exact list, including what Lite refuses and why, is in
-[README-LITE.md](README-LITE.md). Lite saves open in Full unchanged,
-so upgrading later does not touch your game code or your players'
-saves.
+Lite saves open in Full unchanged, so upgrading later does not touch
+your game code or your players' saves.
 
 Full edition: https://www.savestead.tech/
 
