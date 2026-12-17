@@ -30,10 +30,23 @@ that step.
 Prefer no code? Put a `SaveAction` node under a button and pick what
 it does in the inspector.
 
+## Where saves go
+
+Slot 1 lives in `user://saves/profiles/default/`, with its
+thumbnail, backup and trash folder next to it. Deleting the slot
+moves it to that trash folder first, so a misclick can be undone
+from the Save Inspector. Nothing empties the trash by itself.
+
+The keys that protect saves are created once and live in
+`project.godot`. Back them up before release with
+**Project > Tools > Savestead > Back up protection keys…**.
+Changing them later makes old saves unreadable.
+
 ## Docs
 
 - [Quick start](docs/quick-start.md) — first save, menus, settings
 - [Nodes guide](docs/nodes-guide.md) — every node, with pictures
+- [API reference](docs/api.md) — every function and signal
 
 ## Lite and Full
 
