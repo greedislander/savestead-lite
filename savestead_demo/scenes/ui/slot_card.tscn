@@ -1,0 +1,128 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="1_sunny_vale_theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/slot_card.gd" id="2_slot_card"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_play.png" id="3_icon_play"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_restore.png" id="4_icon_restore"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_trash.png" id="5_icon_trash"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_lock.png" id="6_icon_lock"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_slot.gd" id="7_save_slot"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_action.gd" id="8_save_action"]
+
+[node name="SlotCard" type="PanelContainer"]
+texture_filter = 1
+editor_description = "ROLE: one save-slot card design. The SaveSlotList in slots_screen.tscn instances it once per slot and sets SaveSlot.slot_number; the SaveSlot child fills the Title and thumbnail from the real save file, and DeleteButton/SaveDeleteAction deletes this card's slot (ask_before_doing_it -> the demo confirm screen). game.gd only adds the composite info line, backups, selected badge and the Lite lock overlay."
+custom_minimum_size = Vector2(322, 0)
+size_flags_horizontal = 3
+theme = ExtResource("1_sunny_vale_theme")
+theme_type_variation = &"CardPanel"
+script = ExtResource("2_slot_card")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+
+[node name="Title" type="Label" parent="VBox/Header"]
+theme_type_variation = &"CardTitleLabel"
+text = "Slot 1"
+
+[node name="Spacer" type="Control" parent="VBox/Header"]
+size_flags_horizontal = 3
+
+[node name="SelectedBadge" type="Label" parent="VBox/Header"]
+theme_type_variation = &"BadgeLabel"
+text = "● SELECTED"
+
+[node name="ThumbFrame" type="PanelContainer" parent="VBox"]
+custom_minimum_size = Vector2(0, 108)
+theme_type_variation = &"ThumbPanel"
+
+[node name="Thumb" type="TextureRect" parent="VBox/ThumbFrame"]
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="Placeholder" type="Label" parent="VBox/ThumbFrame"]
+theme_type_variation = &"SubtitleLabel"
+text = "Empty slot"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="VBox"]
+theme_type_variation = &"BodyLabel"
+text = ""
+autowrap_mode = 2
+custom_minimum_size = Vector2(0, 72)
+
+[node name="SelectButton" type="Button" parent="VBox"]
+custom_minimum_size = Vector2(0, 38)
+size_flags_horizontal = 3
+text = "Select slot"
+theme_type_variation = &"SmallGhostButton"
+
+[node name="ContinueButton" type="Button" parent="VBox"]
+custom_minimum_size = Vector2(0, 38)
+size_flags_horizontal = 3
+text = "Continue"
+theme_type_variation = &"SmallAccentButton"
+icon = ExtResource("3_icon_play")
+
+[node name="RestoreButton" type="Button" parent="VBox"]
+custom_minimum_size = Vector2(0, 38)
+size_flags_horizontal = 3
+text = "Restore backup"
+theme_type_variation = &"SmallGhostButton"
+icon = ExtResource("4_icon_restore")
+
+[node name="DeleteButton" type="Button" parent="VBox"]
+custom_minimum_size = Vector2(0, 38)
+size_flags_horizontal = 3
+text = "Delete save"
+theme_type_variation = &"SmallDangerButton"
+icon = ExtResource("5_icon_trash")
+
+[node name="SaveDeleteAction" type="Node" parent="VBox/DeleteButton"]
+script = ExtResource("8_save_action")
+what_to_do = 6
+ask_before_doing_it = true
+
+[node name="SaveSlot" type="Node" parent="." node_paths=PackedStringArray("picture")]
+script = ExtResource("7_save_slot")
+title_with_save = "Slot {slot}"
+title_if_empty = "Slot {slot}"
+title_if_corrupted = "Slot {slot}"
+picture = NodePath("../VBox/ThumbFrame/Thumb")
+hide_picture_if_none = false
+
+[node name="LockOverlay" type="PanelContainer" parent="."]
+visible = false
+theme_type_variation = &"LockPanel"
+
+[node name="LockBox" type="VBoxContainer" parent="LockOverlay"]
+alignment = 1
+
+[node name="LockIconRow" type="HBoxContainer" parent="LockOverlay/LockBox"]
+alignment = 1
+
+[node name="LockIcon" type="TextureRect" parent="LockOverlay/LockBox/LockIconRow"]
+custom_minimum_size = Vector2(56, 56)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("6_icon_lock")
+
+[node name="LockTitle" type="Label" parent="LockOverlay/LockBox"]
+theme_type_variation = &"WhiteHeadingLabel"
+text = "FULL EDITION"
+horizontal_alignment = 1
+
+[node name="LockBody" type="Label" parent="LockOverlay/LockBox"]
+theme_type_variation = &"PillLabel"
+text = "3 slots · profiles · more backups"
+horizontal_alignment = 1

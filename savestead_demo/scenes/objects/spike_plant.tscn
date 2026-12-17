@@ -1,0 +1,111 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/spikes.png" id="1_spikes"]
+
+[sub_resource type="Animation" id="Animation_2_chomp"]
+length = 1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.5, 1), "transitions": PackedFloat32Array(-2, -2, -2), "update": 0, "values": [Vector2(-6, -78), Vector2(6, -72), Vector2(-6, -78)]}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Mouth:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1), "transitions": PackedFloat32Array(-2, -2, -2, -2, -2), "update": 0, "values": [Vector2(1, 0.45), Vector2(1, 1.15), Vector2(1, 0.45), Vector2(1, 1.15), Vector2(1, 0.45)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3_lib"]
+_data = {"chomp_sway": SubResource("Animation_2_chomp")}
+
+[node name="SpikePlant" type="Node2D"]
+editor_description = "ROLE: hazard decoration (spikes + chomping plant). Damage logic is in level_1.gd."
+
+[node name="Spikes0" type="Sprite2D" parent="."]
+position = Vector2(-32, -13)
+scale = Vector2(2.4, 2.6)
+texture = ExtResource("1_spikes")
+texture_filter = 1
+
+[node name="Spikes1" type="Sprite2D" parent="."]
+position = Vector2(0, -13)
+scale = Vector2(2.4, 2.6)
+texture = ExtResource("1_spikes")
+texture_filter = 1
+
+[node name="Spikes2" type="Sprite2D" parent="."]
+position = Vector2(32, -13)
+scale = Vector2(2.4, 2.6)
+texture = ExtResource("1_spikes")
+texture_filter = 1
+
+[node name="Stem" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-4, -62, 4, -62, 4, -4, -4, -4)
+color = Color(0.1647, 0.6196, 0.3020, 1)
+
+[node name="LeafL" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -16, -36, -32, -40, -8)
+color = Color(0.2196, 0.7373, 0.3529, 1)
+
+[node name="LeafR" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -16, 36, -32, 40, -8)
+color = Color(0.2196, 0.7373, 0.3529, 1)
+
+[node name="Head" type="Node2D" parent="."]
+position = Vector2(0, -78)
+
+[node name="HeadBall" type="Polygon2D" parent="Head"]
+polygon = PackedVector2Array(28, 0, 27.298, 6.231, 25.227, 12.149, 21.891, 17.458, 17.458, 21.891, 12.149, 25.227, 6.231, 27.298, 0., 28, -6.231, 27.298, -12.149, 25.227, -17.458, 21.891, -21.891, 17.458, -25.227, 12.149, -27.298, 6.231, -28, 0., -27.298, -6.231, -25.227, -12.149, -21.891, -17.458, -17.458, -21.891, -12.149, -25.227, -6.231, -27.298, -0., -28, 6.231, -27.298, 12.149, -25.227, 17.458, -21.891, 21.891, -17.458, 25.227, -12.149, 27.298, -6.231)
+color = Color(0.9216, 0.3020, 0.3412, 1)
+position = Vector2(0, 0)
+
+[node name="Spot0" type="Polygon2D" parent="Head"]
+polygon = PackedVector2Array(5, 0, 4.875, 1.113, 4.505, 2.169, 3.909, 3.117, 3.117, 3.909, 2.169, 4.505, 1.113, 4.875, 0., 5, -1.113, 4.875, -2.169, 4.505, -3.117, 3.909, -3.909, 3.117, -4.505, 2.169, -4.875, 1.113, -5, 0., -4.875, -1.113, -4.505, -2.169, -3.909, -3.117, -3.117, -3.909, -2.169, -4.505, -1.113, -4.875, -0., -5, 1.113, -4.875, 2.169, -4.505, 3.117, -3.909, 3.909, -3.117, 4.505, -2.169, 4.875, -1.113)
+color = Color(1.0000, 0.9412, 0.8784, 1)
+position = Vector2(-13, -13)
+
+[node name="Spot1" type="Polygon2D" parent="Head"]
+polygon = PackedVector2Array(5, 0, 4.875, 1.113, 4.505, 2.169, 3.909, 3.117, 3.117, 3.909, 2.169, 4.505, 1.113, 4.875, 0., 5, -1.113, 4.875, -2.169, 4.505, -3.117, 3.909, -3.909, 3.117, -4.505, 2.169, -4.875, 1.113, -5, 0., -4.875, -1.113, -4.505, -2.169, -3.909, -3.117, -3.117, -3.909, -2.169, -4.505, -1.113, -4.875, -0., -5, 1.113, -4.875, 2.169, -4.505, 3.117, -3.909, 3.909, -3.117, 4.505, -2.169, 4.875, -1.113)
+color = Color(1.0000, 0.9412, 0.8784, 1)
+position = Vector2(11, -17)
+
+[node name="Spot2" type="Polygon2D" parent="Head"]
+polygon = PackedVector2Array(5, 0, 4.875, 1.113, 4.505, 2.169, 3.909, 3.117, 3.117, 3.909, 2.169, 4.505, 1.113, 4.875, 0., 5, -1.113, 4.875, -2.169, 4.505, -3.117, 3.909, -3.909, 3.117, -4.505, 2.169, -4.875, 1.113, -5, 0., -4.875, -1.113, -4.505, -2.169, -3.909, -3.117, -3.117, -3.909, -2.169, -4.505, -1.113, -4.875, -0., -5, 1.113, -4.875, 2.169, -4.505, 3.117, -3.909, 3.909, -3.117, 4.505, -2.169, 4.875, -1.113)
+color = Color(1.0000, 0.9412, 0.8784, 1)
+position = Vector2(2, -6)
+
+[node name="Mouth" type="Node2D" parent="Head"]
+position = Vector2(0, 6)
+
+[node name="MouthDark" type="Polygon2D" parent="Head/Mouth"]
+polygon = PackedVector2Array(-20, -4, 20, -4, 20, 12, -20, 12)
+color = Color(0.4510, 0.0784, 0.1216, 1)
+
+[node name="Tooth0" type="Polygon2D" parent="Head/Mouth"]
+polygon = PackedVector2Array(-19, -4, -13, -4, -16, 5)
+color = Color(1.0000, 1.0000, 1.0000, 1)
+
+[node name="Tooth1" type="Polygon2D" parent="Head/Mouth"]
+polygon = PackedVector2Array(-11, -4, -5, -4, -8, 5)
+color = Color(1.0000, 1.0000, 1.0000, 1)
+
+[node name="Tooth2" type="Polygon2D" parent="Head/Mouth"]
+polygon = PackedVector2Array(-3, -4, 3, -4, 0, 5)
+color = Color(1.0000, 1.0000, 1.0000, 1)
+
+[node name="Tooth3" type="Polygon2D" parent="Head/Mouth"]
+polygon = PackedVector2Array(5, -4, 11, -4, 8, 5)
+color = Color(1.0000, 1.0000, 1.0000, 1)
+
+[node name="Tooth4" type="Polygon2D" parent="Head/Mouth"]
+polygon = PackedVector2Array(13, -4, 19, -4, 16, 5)
+color = Color(1.0000, 1.0000, 1.0000, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("AnimationLibrary_3_lib")}
+autoplay = &"chomp_sway"

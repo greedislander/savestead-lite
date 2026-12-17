@@ -1,0 +1,52 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_1.png" id="1_cherry"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_2.png" id="2_cherry"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_3.png" id="3_cherry"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_4.png" id="4_cherry"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_5.png" id="5_cherry"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_6.png" id="6_cherry"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_7.png" id="7_cherry"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cherry"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("1_cherry")}, {"duration": 1.0, "texture": ExtResource("2_cherry")}, {"duration": 1.0, "texture": ExtResource("3_cherry")}, {"duration": 1.0, "texture": ExtResource("4_cherry")}, {"duration": 1.0, "texture": ExtResource("5_cherry")}, {"duration": 1.0, "texture": ExtResource("6_cherry")}, {"duration": 1.0, "texture": ExtResource("7_cherry")}], "loop": true, "name": &"spin", "speed": 10.0}]
+
+[sub_resource type="Animation" id="Animation_bob"]
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.8, 1.6), "transitions": PackedFloat32Array(-2, -2, -2), "update": 0, "values": [Vector2(0, 0), Vector2(0, -6), Vector2(0, 0)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cherry"]
+_data = {"bob": SubResource("Animation_bob")}
+
+[node name="Cherry" type="Node2D"]
+editor_description = "ROLE: cherry pickup (+5 cherries). Visual only - its SaveProperties node is NOT in this scene: each cherry instance in level_1.tscn gets its own SaveCherryCollected child (saves visible, unique UUID). Look there."
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Glow" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(25, 0, 17.7, 17.7, 0, 25, -17.7, 17.7, -25, 0, -17.7, -17.7, 0, -25, 17.7, -17.7)
+color = Color(1, 0.45, 0.45, 0.18)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 1
+scale = Vector2(2.4, 2.4)
+sprite_frames = SubResource("SpriteFrames_cherry")
+animation = &"spin"
+autoplay = &"spin"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("AnimationLibrary_cherry")}
+autoplay = &"bob"

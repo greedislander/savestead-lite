@@ -1,0 +1,73 @@
+Sunny Vale demo art credits
+===========================
+
+SunnyLand by ansimuz (main world art)
+=====================================
+The fox hero, opossum, eagle and frog, the sky/sea background, the
+grass/dirt tiles, cherries, gems, crates, doors, trees, house, bush,
+sign, mushrooms, rock, face blocks and spikes in
+assets/characters/, assets/enemies/, assets/background/,
+assets/tiles/ (grass_top, dirt_dark) and assets/props/ are a small
+subset of "SunnyLand - Free Pixel Game Art Assets Pack" by ansimuz
+(Luis Zuno), the free base pack (Sunny-land-files.zip) from:
+https://ansimuz.itch.io/sunny-land-pixel-game-art
+
+License: Creative Commons Zero (CC0 1.0)
+http://creativecommons.org/publicdomain/zero/1.0/
+
+The pack's own public-license.pdf states, verbatim:
+
+"All assets included in this package are licensed under the
+Creative Commons Zero (CC0) license, which means you can use them
+freely in any project, whether personal or commercial, without the
+need for attribution. There are no restrictions on use,
+modification, or redistribution of these assets.
+
+Luis Zuno aka Ansimuz"
+
+CC0 places the work in the public domain, so the sprites may be
+used, modified and redistributed, including inside this commercial
+addon demo. Crediting ansimuz is voluntary; this file is that
+credit. Only the sprites the demo actually uses are shipped; the
+tiles were cropped from the pack's tileset.png. No SunnyLand Plus
+or music files are included.
+
+Kenney icons (a few pieces)
+===========================
+The heart, brass key, flags (assets/props/heart.png, key.png,
+flag_a.png, flag_b.png, flag_red.png) and the castle/tower stone
+tiles (assets/tiles/stone_top.png, stone_center.png) are a small
+subset of the "New Platformer Pack" (version 1.1) by Kenney, from:
+https://kenney.nl/assets/new-platformer-pack
+
+License: Creative Commons Zero (CC0 1.0)
+http://creativecommons.org/publicdomain/zero/1.0/
+
+The pack's own License.txt states: "You can use this content for
+personal, educational, and commercial purposes." Crediting Kenney
+is voluntary; this file is that credit.
+
+Font
+====
+The UI font is Pixelify Sans, from the Pixelify Sans project,
+obtained via Google Fonts (https://fonts.google.com/specimen/Pixelify+Sans).
+
+License: SIL Open Font License, Version 1.1 (OFL-1.1).
+The OFL allows commercial use, modification and redistribution of
+the font, including bundled inside a paid product, provided the
+licence text ships with it and the font is not sold by itself.
+The full licence text ships in this demo at
+assets/fonts/PixelifySans-OFL.txt.
+
+UI icons and scene art
+======================
+The pixel UI icons, wooden-sign nine-patch panels/buttons/pills in
+assets/ui/ and assets/ui/pixel/ (play, new game, slots, profile,
+settings gear, help, quit, pause, back, save, restore, trash, lock,
+check, toggle switches and slider grabbers) were drawn specifically
+for this demo to match the SunnyLand pixel-art world. The castle, tower, treasure
+chest, checkpoint flag, chomping plant and particle effects are
+Godot scene nodes (Polygon2D / CPUParticles2D) in savestead_demo/scenes/,
+not external assets.
+
+No Nintendo or Mario assets, names or characters are used.

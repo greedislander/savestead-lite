@@ -1,0 +1,292 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/environment/background.tscn" id="bg"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/tiles/grass_top.png" id="grass"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/tiles/dirt_dark.png" id="dirt"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/tree.png" id="tree"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/house.png" id="house"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/bush.png" id="bush"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_idle_1.png" id="fox"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/opossum_1.png" id="opossum"]
+
+[node name="MenuBackdrop" type="Node2D"]
+editor_description = "ROLE: main-menu backdrop (background + ground strip + tree/house + fox). Decoration only, no save nodes - the real Player scene is never instanced in the menu."
+
+[node name="Background" parent="." instance=ExtResource("bg")]
+
+[node name="GroundTop0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(32, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(32, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(96, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(96, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(160, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(160, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(224, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(224, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop4" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(288, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill4" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(288, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop5" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(352, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill5" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(352, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop6" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(416, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill6" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(416, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop7" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(480, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill7" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(480, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop8" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(544, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill8" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(544, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop9" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(608, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill9" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(608, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop10" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(672, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill10" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(672, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop11" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(736, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill11" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(736, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop12" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(800, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill12" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(800, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop13" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(864, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill13" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(864, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop14" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(928, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill14" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(928, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop15" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(992, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill15" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(992, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop16" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1056, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill16" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1056, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop17" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1120, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill17" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1120, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop18" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1184, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill18" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1184, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="GroundTop19" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1248, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill19" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1248, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt")
+
+[node name="Tree" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(150, 512)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("tree")
+
+[node name="House" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1130, 516)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("house")
+
+[node name="Bush" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(980, 596)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("bush")
+
+[node name="Fox" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(250, 592)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("fox")
+
+[node name="Opossum" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(330, 596)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("opossum")

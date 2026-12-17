@@ -1,0 +1,239 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="1_sunny_vale_theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/hud.gd" id="2_hud"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/heart.png" id="3_heart"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_1.png" id="4_coin_gold"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_1.png" id="5_star"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/key.png" id="6_key_yellow"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_pause.png" id="7_icon_pause"]
+
+[node name="HUD" type="Control"]
+texture_filter = 1
+editor_description = "ROLE: in-level HUD (hearts/cherries/gems/key/objective). Fed by level_1.gd; toasts live in toast.tscn, owned by game.gd."
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sunny_vale_theme")
+mouse_filter = 2
+script = ExtResource("2_hud")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+anchor_right = 1
+offset_left = 14
+offset_top = 12
+offset_right = -14
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="HeartsPill" type="PanelContainer" parent="TopBar"]
+theme_type_variation = &"PillPanel"
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="TopBar/HeartsPill"]
+mouse_filter = 2
+
+[node name="Hearts" type="HBoxContainer" parent="TopBar/HeartsPill/Row"]
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Heart1" type="TextureRect" parent="TopBar/HeartsPill/Row/Hearts"]
+custom_minimum_size = Vector2(25, 25)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3_heart")
+mouse_filter = 2
+
+[node name="Heart2" type="TextureRect" parent="TopBar/HeartsPill/Row/Hearts"]
+custom_minimum_size = Vector2(25, 25)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3_heart")
+mouse_filter = 2
+
+[node name="Heart3" type="TextureRect" parent="TopBar/HeartsPill/Row/Hearts"]
+custom_minimum_size = Vector2(25, 25)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3_heart")
+mouse_filter = 2
+
+[node name="Heart4" type="TextureRect" parent="TopBar/HeartsPill/Row/Hearts"]
+custom_minimum_size = Vector2(25, 25)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3_heart")
+mouse_filter = 2
+
+[node name="Heart5" type="TextureRect" parent="TopBar/HeartsPill/Row/Hearts"]
+custom_minimum_size = Vector2(25, 25)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3_heart")
+mouse_filter = 2
+
+[node name="CherryPill" type="PanelContainer" parent="TopBar"]
+theme_type_variation = &"PillPanel"
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="TopBar/CherryPill"]
+mouse_filter = 2
+
+[node name="CherryIcon" type="TextureRect" parent="TopBar/CherryPill/Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(29, 29)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("4_coin_gold")
+mouse_filter = 2
+
+[node name="CherryLabel" type="Label" parent="TopBar/CherryPill/Row"]
+theme_type_variation = &"PillLabel"
+text = "× 0"
+mouse_filter = 2
+
+[node name="GemPill" type="PanelContainer" parent="TopBar"]
+theme_type_variation = &"PillPanel"
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="TopBar/GemPill"]
+mouse_filter = 2
+
+[node name="Gems" type="HBoxContainer" parent="TopBar/GemPill/Row"]
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Gem1" type="TextureRect" parent="TopBar/GemPill/Row/Gems"]
+texture_filter = 1
+custom_minimum_size = Vector2(21, 21)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("5_star")
+mouse_filter = 2
+
+[node name="Gem2" type="TextureRect" parent="TopBar/GemPill/Row/Gems"]
+texture_filter = 1
+custom_minimum_size = Vector2(21, 21)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("5_star")
+mouse_filter = 2
+
+[node name="Gem3" type="TextureRect" parent="TopBar/GemPill/Row/Gems"]
+texture_filter = 1
+custom_minimum_size = Vector2(21, 21)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("5_star")
+mouse_filter = 2
+
+[node name="Gem4" type="TextureRect" parent="TopBar/GemPill/Row/Gems"]
+texture_filter = 1
+custom_minimum_size = Vector2(21, 21)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("5_star")
+mouse_filter = 2
+
+[node name="Gem5" type="TextureRect" parent="TopBar/GemPill/Row/Gems"]
+texture_filter = 1
+custom_minimum_size = Vector2(21, 21)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("5_star")
+mouse_filter = 2
+
+[node name="GemLabel" type="Label" parent="TopBar/GemPill/Row"]
+theme_type_variation = &"PillLabel"
+text = "0/5"
+mouse_filter = 2
+
+[node name="KeyPill" type="PanelContainer" parent="TopBar"]
+theme_type_variation = &"PillPanel"
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="TopBar/KeyPill"]
+mouse_filter = 2
+
+[node name="KeyIcon" type="TextureRect" parent="TopBar/KeyPill/Row"]
+custom_minimum_size = Vector2(27, 27)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("6_key_yellow")
+mouse_filter = 2
+
+[node name="KeyLabel" type="Label" parent="TopBar/KeyPill/Row"]
+theme_type_variation = &"PillLabel"
+text = "No key"
+mouse_filter = 2
+
+[node name="Spacer" type="Control" parent="TopBar"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PauseButton" type="Button" parent="TopBar"]
+custom_minimum_size = Vector2(118, 48)
+theme_type_variation = &"SmallAccentButton"
+icon = ExtResource("7_icon_pause")
+text = "Pause"
+
+[node name="ObjectivePill" type="PanelContainer" parent="."]
+theme_type_variation = &"ObjectivePanel"
+mouse_filter = 2
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -238
+offset_top = 74
+offset_right = 238
+offset_bottom = 120
+
+[node name="ObjectiveLabel" type="Label" parent="ObjectivePill"]
+theme_type_variation = &"ObjectiveLabel"
+text = ""
+horizontal_alignment = 1
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="ControlsHint" type="PanelContainer" parent="."]
+theme_type_variation = &"PillPanel"
+mouse_filter = 2
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 14
+offset_top = -54
+offset_right = 452
+offset_bottom = -14
+
+[node name="HintLabel" type="Label" parent="ControlsHint"]
+theme_type_variation = &"HintLabel"
+text = "A/D move · Space jump · E interact · F5 save · F9 load · Esc pause"
+horizontal_alignment = 1
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="SlotPill" type="PanelContainer" parent="."]
+theme_type_variation = &"PillPanel"
+mouse_filter = 2
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -196
+offset_top = -54
+offset_right = -14
+offset_bottom = -14
+
+[node name="SlotLabel" type="Label" parent="SlotPill"]
+theme_type_variation = &"PillLabel"
+text = "Slot 1 · Full"
+horizontal_alignment = 1
+mouse_filter = 2
+vertical_alignment = 1

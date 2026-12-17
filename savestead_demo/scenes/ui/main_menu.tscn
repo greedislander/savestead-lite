@@ -1,0 +1,176 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/environment/menu_backdrop.tscn" id="99_backdrop"]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="1_sunny_vale_theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/main_menu.gd" id="2_main_menu"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_1.png" id="3_star"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_1.png" id="4_coin_gold"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/key.png" id="5_key_yellow"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_play.png" id="6_icon_play"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_new.png" id="7_icon_new"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_slots.png" id="8_icon_slots"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_profile.png" id="9_icon_profile"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_settings.png" id="10_icon_settings"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_help.png" id="11_icon_help"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_quit.png" id="12_icon_quit"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_flag_watcher.gd" id="13_save_flag_watcher"]
+
+[node name="MainMenu" type="Control"]
+texture_filter = 1
+editor_description = "ROLE: main menu screen (instanced by game.gd into CurrentScreen). Buttons only emit signals; game.gd decides. Backdrop is environment/menu_backdrop.tscn. The one save node here is the GateOpenerBadge watcher (shared flag). Continue/New Game stay in game.gd on purpose: they need slot selection, profiles, fades and the overwrite confirm, which a SaveAction alone does not own."
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sunny_vale_theme")
+script = ExtResource("2_main_menu")
+
+[node name="Backdrop" parent="." instance=ExtResource("99_backdrop")]
+editor_description = "Menu backdrop scene (environment/menu_backdrop.tscn): SunnyLand background + ground + fox. Pure decoration, no save nodes."
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(520, 0)
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+theme_override_constants/separation = 8
+
+[node name="IconRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+alignment = 1
+
+[node name="GemIcon" type="TextureRect" parent="Center/Panel/VBox/IconRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(38, 38)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("3_star")
+mouse_filter = 2
+
+[node name="CherryIcon" type="TextureRect" parent="Center/Panel/VBox/IconRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("4_coin_gold")
+mouse_filter = 2
+
+[node name="KeyIcon" type="TextureRect" parent="Center/Panel/VBox/IconRow"]
+custom_minimum_size = Vector2(36, 36)
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("5_key_yellow")
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"TitleLabel"
+text = "SUNNY VALE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"SubtitleLabel"
+text = "A Savestead Showcase"
+horizontal_alignment = 1
+
+[node name="EditionPill" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"EditionLabel"
+text = "Sunny Vale — Full edition"
+horizontal_alignment = 1
+
+[node name="GateOpenerBadge" type="Label" parent="Center/Panel/VBox"]
+visible = false
+theme_type_variation = &"BadgeLabel"
+text = "★ Gate opener unlocked — in every slot"
+horizontal_alignment = 1
+
+[node name="SaveGateOpenerWatcher" type="Node" parent="Center/Panel/VBox/GateOpenerBadge"]
+script = ExtResource("13_save_flag_watcher")
+flag = "gate_opener"
+source = 1
+
+[node name="Separator" type="HSeparator" parent="Center/Panel/VBox"]
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="ContinueButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "Continue"
+theme_type_variation = &"AccentButton"
+icon = ExtResource("6_icon_play")
+
+[node name="NewGameButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "New Game"
+icon = ExtResource("7_icon_new")
+
+[node name="SlotsButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "Save Slots"
+icon = ExtResource("8_icon_slots")
+
+[node name="ProfileButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "Profile: Default"
+icon = ExtResource("9_icon_profile")
+
+[node name="SettingsButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "Settings"
+icon = ExtResource("10_icon_settings")
+
+[node name="HelpButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "How to Play"
+icon = ExtResource("11_icon_help")
+
+[node name="QuitButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "Quit"
+theme_type_variation = &"GhostButton"
+icon = ExtResource("12_icon_quit")
+
+[node name="Footer" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"SmallLabel"
+text = "Uses your real save slots in this project."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/ContinueButton" to="." method="emit_signal" binds=["continue_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/NewGameButton" to="." method="emit_signal" binds=["new_game_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/SlotsButton" to="." method="emit_signal" binds=["slots_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/ProfileButton" to="." method="emit_signal" binds=["profile_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/SettingsButton" to="." method="emit_signal" binds=["settings_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/HelpButton" to="." method="emit_signal" binds=["help_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/QuitButton" to="." method="emit_signal" binds=["quit_pressed"]]

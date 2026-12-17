@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/frog_idle_1.png" id="f0"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/frog_idle_2.png" id="f1"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/frog_idle_3.png" id="f2"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/frog_idle_4.png" id="f3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_critter"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("f0")}, {"duration": 1.0, "texture": ExtResource("f1")}, {"duration": 1.0, "texture": ExtResource("f2")}, {"duration": 1.0, "texture": ExtResource("f3")}], "loop": true, "name": &"idle", "speed": 6.0}]
+
+[node name="Frog" type="Node2D"]
+editor_description = "ROLE: pond-side critter decoration (SunnyLand frog). No save nodes."
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_critter")
+animation = &"idle"
+autoplay = &"idle"

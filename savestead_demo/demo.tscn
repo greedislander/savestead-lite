@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/game.gd" id="game_script"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/ui/toast.tscn" id="toast"]
+
+[node name="Game" type="Node"]
+editor_description = "ROLE: game root and screen router ONLY (scripts/game.gd). CurrentScreen holds exactly one screen at a time - the main menu OR level_1 - swapped behind the TransitionLayer fade. OverlayLayer holds overlays (slots/settings/help/pause/confirm/win) instanced on demand, never hidden panels sitting in the tree. Start reading the demo here, then open scenes/levels/level_1.tscn for the world and its save nodes."
+script = ExtResource("game_script")
+
+[node name="CurrentScreen" type="Node" parent="."]
+editor_description = "Holds the one current screen: ui/main_menu.tscn or levels/level_1.tscn, instanced/freed by game.gd."
+
+[node name="OverlayLayer" type="CanvasLayer" parent="."]
+editor_description = "Overlays instanced on demand by game.gd (slots/settings/help/pause/confirm/win) + the toast. Empty when nothing is open."
+layer = 10
+
+[node name="Toast" parent="OverlayLayer" instance=ExtResource("toast")]
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+editor_description = "Fade used for every screen swap (menu <-> level, continue, new game)."
+layer = 20
+
+[node name="Fade" type="ColorRect" parent="TransitionLayer"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(1, 1, 1, 0)
+color = Color(0.0431, 0.1804, 0.1294, 1)
+mouse_filter = 2

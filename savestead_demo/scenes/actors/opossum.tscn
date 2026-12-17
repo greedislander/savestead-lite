@@ -1,0 +1,26 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/opossum_1.png" id="f0"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/opossum_2.png" id="f1"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/opossum_3.png" id="f2"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/opossum_4.png" id="f3"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/opossum_5.png" id="f4"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/opossum_6.png" id="f5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_critter"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("f0")}, {"duration": 1.0, "texture": ExtResource("f1")}, {"duration": 1.0, "texture": ExtResource("f2")}, {"duration": 1.0, "texture": ExtResource("f3")}, {"duration": 1.0, "texture": ExtResource("f4")}, {"duration": 1.0, "texture": ExtResource("f5")}], "loop": true, "name": &"walk", "speed": 10.0}]
+
+[node name="Opossum" type="Node2D"]
+editor_description = "ROLE: ground critter decoration (SunnyLand opossum). No save nodes - pure life."
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2.0, 2.0)
+sprite_frames = SubResource("SpriteFrames_critter")
+animation = &"walk"
+autoplay = &"walk"

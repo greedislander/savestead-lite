@@ -1,0 +1,92 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="1_sunny_vale_theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/simple_screens.gd" id="2_simple_screens"]
+
+[sub_resource type="Gradient" id="Gradient_3_confetti"]
+offsets = PackedFloat32Array(0, 0.33, 0.66, 1)
+colors = PackedColorArray(0.9412, 0.2941, 0.2431, 1, 1, 0.851, 0.302, 1, 0.2392, 0.7333, 0.3686, 1, 0.302, 0.651, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4_ramp"]
+gradient = SubResource("Gradient_3_confetti")
+
+[node name="WinScreen" type="Control"]
+texture_filter = 1
+editor_description = "ROLE: win overlay shown over the level when the castle gate opens."
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sunny_vale_theme")
+script = ExtResource("2_simple_screens")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0706, 0.1608, 0.1804, 0.42)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+
+[node name="Confetti" type="CPUParticles2D" parent="."]
+position = Vector2(640, -10)
+emitting = true
+amount = 90
+lifetime = 2.4
+one_shot = false
+explosiveness = 0.0
+direction = Vector2(0, 1)
+spread = 46
+gravity = Vector2(0, 300)
+initial_velocity_min = 82.5
+initial_velocity_max = 150
+scale_amount_min = 3
+scale_amount_max = 6
+color = Color(0.7216, 0.3529, 0.0314, 1)
+emission_shape = 3
+emission_rect_extents = Vector2(620, 4)
+color_ramp = SubResource("GradientTexture1D_4_ramp")
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"HeadingLabel"
+text = ""
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"BodyLabel"
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="PrimaryButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+text = "OK"
+theme_type_variation = &"AccentButton"
+
+[node name="SecondaryButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+text = "Cancel"
+theme_type_variation = &"GhostButton"
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/PrimaryButton" to="." method="emit_signal" binds=["primary_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/SecondaryButton" to="." method="emit_signal" binds=["secondary_pressed"]]

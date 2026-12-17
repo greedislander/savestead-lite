@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_1.png" id="1_gem"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_2.png" id="2_gem"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_3.png" id="3_gem"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_4.png" id="4_gem"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_5.png" id="5_gem"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/objects/gem.gd" id="6_gem_script"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_flag_watcher.gd" id="7_watcher"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gem"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("1_gem")}, {"duration": 1.0, "texture": ExtResource("2_gem")}, {"duration": 1.0, "texture": ExtResource("3_gem")}, {"duration": 1.0, "texture": ExtResource("4_gem")}, {"duration": 1.0, "texture": ExtResource("5_gem")}], "loop": true, "name": &"sparkle", "speed": 8.0}]
+
+[sub_resource type="Animation" id="Animation_bob"]
+length = 2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BrightGem:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 1, 2), "transitions": PackedFloat32Array(-2, -2, -2), "update": 0, "values": [Vector2(0, 0), Vector2(0, -9), Vector2(0, 0)]}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BrightGem/Glow:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0, 1, 2), "transitions": PackedFloat32Array(-2, -2, -2), "update": 0, "values": [Vector2(1, 1), Vector2(1.18, 1.18), Vector2(1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gem"]
+_data = {"bob": SubResource("Animation_bob")}
+
+[node name="Gem" type="Node2D"]
+editor_description = "ROLE: collectible gem (collect any 3 of 5). Set 'flag' per instance in level_1.tscn (lantern_1..5, internal names kept for save compat). The two SaveFlagWatcher children hide the bright gem / show the ghost when the flag is set."
+script = ExtResource("6_gem_script")
+flag = "lantern_1"
+
+[node name="BrightGem" type="Node2D" parent="."]
+
+[node name="Glow" type="Polygon2D" parent="BrightGem"]
+polygon = PackedVector2Array(42, 0, 29.7, 29.7, 0, 42, -29.7, 29.7, -42, 0, -29.7, -29.7, 0, -42, 29.7, -29.7)
+color = Color(0.45, 0.85, 1, 0.22)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="BrightGem"]
+texture_filter = 1
+scale = Vector2(3.2, 3.2)
+sprite_frames = SubResource("SpriteFrames_gem")
+animation = &"sparkle"
+autoplay = &"sparkle"
+
+[node name="HideWhenCollected" type="Node" parent="BrightGem"]
+editor_description = "SaveFlagWatcher: hides BrightGem when this gem's flag is set. Flag is copied from the Gem root export by gem.gd."
+script = ExtResource("7_watcher")
+when_met = 2
+when_not_met = 1
+
+[node name="CollectedGhost" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite" type="Sprite2D" parent="CollectedGhost"]
+texture_filter = 1
+scale = Vector2(2.6, 2.6)
+texture = ExtResource("1_gem")
+modulate = Color(0.54, 0.59, 0.64, 0.45)
+
+[node name="ShowGhostWhenCollected" type="Node" parent="CollectedGhost"]
+editor_description = "SaveFlagWatcher: shows the grey ghost when this gem's flag is set."
+script = ExtResource("7_watcher")
+when_met = 1
+when_not_met = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("AnimationLibrary_gem")}
+autoplay = &"bob"

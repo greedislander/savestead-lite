@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="1_sunny_vale_theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/simple_screens.gd" id="2_simple_screens"]
+
+[node name="HelpScreen" type="Control"]
+texture_filter = 1
+editor_description = "ROLE: How to Play overlay. Text is filled by game.gd."
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sunny_vale_theme")
+script = ExtResource("2_simple_screens")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0706, 0.1608, 0.1804, 0.5)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(660, 0)
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"HeadingLabel"
+text = ""
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"BodyLabel"
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="PrimaryButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+text = "OK"
+theme_type_variation = &"AccentButton"
+
+[node name="SecondaryButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+text = "Cancel"
+theme_type_variation = &"GhostButton"
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/PrimaryButton" to="." method="emit_signal" binds=["primary_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/SecondaryButton" to="." method="emit_signal" binds=["secondary_pressed"]]

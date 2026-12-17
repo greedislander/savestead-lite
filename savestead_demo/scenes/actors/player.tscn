@@ -1,0 +1,79 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/actors/player.gd" id="1_player"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_idle_1.png" id="idle1"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_idle_2.png" id="idle2"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_idle_3.png" id="idle3"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_idle_4.png" id="idle4"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_run_1.png" id="run1"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_run_2.png" id="run2"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_run_3.png" id="run3"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_run_4.png" id="run4"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_run_5.png" id="run5"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_run_6.png" id="run6"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_jump_1.png" id="jump1"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_jump_2.png" id="jump2"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_hurt_1.png" id="hurt1"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/characters/fox_hurt_2.png" id="hurt2"]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="theme"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_properties.gd" id="save_props"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fox"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("idle1")}, {"duration": 1.0, "texture": ExtResource("idle2")}, {"duration": 1.0, "texture": ExtResource("idle3")}, {"duration": 1.0, "texture": ExtResource("idle4")}], "loop": true, "name": &"idle", "speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("run1")}, {"duration": 1.0, "texture": ExtResource("run2")}, {"duration": 1.0, "texture": ExtResource("run3")}, {"duration": 1.0, "texture": ExtResource("run4")}, {"duration": 1.0, "texture": ExtResource("run5")}, {"duration": 1.0, "texture": ExtResource("run6")}], "loop": true, "name": &"walk", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("jump1")}, {"duration": 1.0, "texture": ExtResource("jump2")}], "loop": true, "name": &"jump", "speed": 6.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("hurt1")}, {"duration": 1.0, "texture": ExtResource("hurt2")}], "loop": true, "name": &"hit", "speed": 6.0}]
+
+[node name="Player" type="Node2D"]
+editor_description = "ROLE: the fox hero. Movement + squash live in scripts/actors/player.gd. Saving is the SavePlayerPosition child below (SaveProperties: position) - that node is the whole setup, no save code. Visual wrapper holds the authored base scale (2.5x pixel art); squash tweens only the inner Sprite back to Vector2.ONE."
+script = ExtResource("1_player")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 4)
+scale = Vector2(1, 0.3)
+polygon = PackedVector2Array(27, 0, 19, 19, 0, 27, -19, 19, -27, 0, -19, -19, 0, -27, 19, -19)
+color = Color(0.1, 0.35, 0.19, 0.3)
+
+[node name="RunDust" type="CPUParticles2D" parent="."]
+position = Vector2(0, -2)
+emitting = false
+amount = 10
+lifetime = 0.45
+direction = Vector2(0, -1)
+spread = 70
+gravity = Vector2(0, -30)
+initial_velocity_min = 24.75
+initial_velocity_max = 45
+scale_amount_min = 2
+scale_amount_max = 4
+color = Color(0.91, 0.96, 0.85, 1)
+
+[node name="Visual" type="Node2D" parent="."]
+editor_description = "Authored base scale for the fox pixel art (2.5x). Squash/stretch tweens the inner Sprite around Vector2.ONE, so the fox can never grow permanently."
+position = Vector2(0, -40)
+scale = Vector2(2.5, 2.5)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_fox")
+animation = &"idle"
+autoplay = &"idle"
+
+[node name="SavePlayerPosition" type="Node" parent="."]
+editor_description = "SaveProperties: remembers the player position. This child node is the entire save setup for the player."
+script = ExtResource("save_props")
+properties = PackedStringArray("position")
+uuid = "de00a001-0000-4000-8000-000000000001"

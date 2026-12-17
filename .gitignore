@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.translation
+
+# Exported builds
+export/
+build/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp

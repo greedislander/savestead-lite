@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/background/back.png" id="back"]
+
+[node name="Background" type="Node2D"]
+editor_description = "ROLE: daytime SunnyLand backdrop (sky, clouds, sea) shared by the level and the menu. Pure decoration; level_1.gd drifts it slightly for parallax."
+
+[node name="Sky" type="Sprite2D" parent="."]
+editor_description = "SunnyLand back.png, nearest-filtered pixel art stretched over the 1280x720 view."
+texture_filter = 1
+position = Vector2(640, 360)
+scale = Vector2(3.334, 3)
+texture = ExtResource("back")

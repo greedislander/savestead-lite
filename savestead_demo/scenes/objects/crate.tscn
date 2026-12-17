@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/big_crate.png" id="1_block_plank"]
+
+[node name="Crate" type="Node2D"]
+editor_description = "ROLE: pushable crate (visual only). Its SaveProperties node is NOT in this scene: each crate instance in level_1.tscn gets its own SaveCratePosition child with a unique UUID - look there."
+
+[node name="Shadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(29, 0, 28.273, 6.453, 26.128, 12.583, 22.673, 18.081, 18.081, 22.673, 12.583, 26.128, 6.453, 28.273, 0., 29, -6.453, 28.273, -12.583, 26.128, -18.081, 22.673, -22.673, 18.081, -26.128, 12.583, -28.273, 6.453, -29, 0., -28.273, -6.453, -26.128, -12.583, -22.673, -18.081, -18.081, -22.673, -12.583, -26.128, -6.453, -28.273, -0., -29, 6.453, -28.273, 12.583, -26.128, 18.081, -22.673, 22.673, -18.081, 26.128, -12.583, 28.273, -6.453)
+color = Color(0.1020, 0.3490, 0.1882, 0.28)
+position = Vector2(0, 27)
+scale = Vector2(1, 0.28)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("1_block_plank")
+texture_filter = 1

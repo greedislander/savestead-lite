@@ -1,0 +1,829 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/levels/level_1.gd" id="level_script"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/environment/background.tscn" id="bg"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/tiles/grass_top.png" id="grass"]
+
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/tiles/dirt_dark.png" id="dirt_dark"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/tree.png" id="tree"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/pine.png" id="pine"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/house.png" id="house"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/bush.png" id="bush"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/sign.png" id="sign"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/shrooms.png" id="shrooms"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/rock.png" id="rock"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/face_block.png" id="face_block"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/chest.tscn" id="chest"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/tower_door.tscn" id="tower_door"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/castle_gate.tscn" id="castle_gate"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/checkpoint_flag.tscn" id="checkpoint"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/spike_plant.tscn" id="spike_plant"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/cherry.tscn" id="cherry"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/gem.tscn" id="gem"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/objects/crate.tscn" id="crate"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/actors/eagle.tscn" id="eagle"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/actors/opossum.tscn" id="opossum"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/actors/frog.tscn" id="frog"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/actors/player.tscn" id="player"]
+
+[ext_resource type="PackedScene" path="res://savestead_demo/scenes/ui/hud.tscn" id="hud"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_properties.gd" id="save_props"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_flag_setter.gd" id="save_flag_setter"]
+
+[sub_resource type="Gradient" id="Gradient_confetti"]
+offsets = PackedFloat32Array(0, 0.33, 0.66, 1)
+colors = PackedColorArray(0.9412, 0.2941, 0.2431, 1, 1, 0.851, 0.302, 1, 0.2392, 0.7333, 0.3686, 1, 0.302, 0.651, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ramp"]
+gradient = SubResource("Gradient_confetti")
+
+[node name="Level1" type="Node2D"]
+editor_description = "ROLE: the playable level - the ONLY scene with the world in it. Instanced by game.gd when playing, freed in the menu. Save nodes to look at: Player/SavePlayerPosition, each Cherry*/SaveCherryCollected and Crate*/SaveCratePosition (unique UUIDs, added here per instance), SaveFlagWatcher children inside chest/door/gate/gems/checkpoint, CheckpointFlag/SaveCheckpointTrigger (SaveTrigger), and SaveDeathsCounter (SaveFlagSetter counting deaths on the level's died signal). Health/cherries/inventory are custom data (scripts/levels/level_1.gd)."
+script = ExtResource("level_script")
+
+[node name="SaveDeathsCounter" type="Node" parent="."]
+script = ExtResource("save_flag_setter")
+flag = "deaths"
+add_to_counter = 1
+parent_signal = "died"
+
+[node name="Background" parent="." instance=ExtResource("bg")]
+editor_description = "SunnyLand backdrop (environment/background.tscn). Drifted slightly by level_1.gd for parallax."
+
+[node name="Terrain" type="Node2D" parent="."]
+editor_description = "Ground + grass platforms (SunnyLand tiles, nearest-filtered). The standable rects are SOLIDS in scripts/levels/level_1.gd - keep them in sync if you move a platform."
+
+[node name="GroundTop0" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(32, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill0" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(32, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop1" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(96, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill1" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(96, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop2" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(160, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill2" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(160, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop3" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(224, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill3" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(224, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop4" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(288, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill4" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(288, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop5" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(352, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill5" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(352, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop6" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(416, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill6" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(416, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop7" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(480, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill7" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(480, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop8" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(544, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill8" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(544, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop9" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(608, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill9" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(608, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop10" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(672, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill10" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(672, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop11" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(736, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill11" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(736, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop12" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(800, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill12" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(800, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop13" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(864, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill13" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(864, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop14" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(928, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill14" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(928, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop15" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(992, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill15" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(992, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop16" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1056, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill16" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1056, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop17" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1120, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill17" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1120, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop18" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1184, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill18" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1184, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="GroundTop19" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1248, 656)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="GroundFill19" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1248, 704)
+scale = Vector2(4, 2)
+texture = ExtResource("dirt_dark")
+
+[node name="Platform1" type="Node2D" parent="Terrain"]
+position = Vector2(160, 512)
+
+[node name="Tile0" type="Sprite2D" parent="Terrain/Platform1"]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile1" type="Sprite2D" parent="Terrain/Platform1"]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile2" type="Sprite2D" parent="Terrain/Platform1"]
+texture_filter = 1
+position = Vector2(160, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile3" type="Sprite2D" parent="Terrain/Platform1"]
+texture_filter = 1
+position = Vector2(224, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Bush" type="Sprite2D" parent="Terrain/Platform1"]
+texture_filter = 1
+position = Vector2(216, -12)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("bush")
+
+[node name="Platform2" type="Node2D" parent="Terrain"]
+position = Vector2(448, 424)
+
+[node name="Tile0" type="Sprite2D" parent="Terrain/Platform2"]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile1" type="Sprite2D" parent="Terrain/Platform2"]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile2" type="Sprite2D" parent="Terrain/Platform2"]
+texture_filter = 1
+position = Vector2(160, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile3" type="Sprite2D" parent="Terrain/Platform2"]
+texture_filter = 1
+position = Vector2(224, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Bush" type="Sprite2D" parent="Terrain/Platform2"]
+texture_filter = 1
+position = Vector2(216, -12)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("bush")
+
+[node name="Platform3" type="Node2D" parent="Terrain"]
+position = Vector2(192, 336)
+
+[node name="Tile0" type="Sprite2D" parent="Terrain/Platform3"]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile1" type="Sprite2D" parent="Terrain/Platform3"]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile2" type="Sprite2D" parent="Terrain/Platform3"]
+texture_filter = 1
+position = Vector2(160, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Bush" type="Sprite2D" parent="Terrain/Platform3"]
+texture_filter = 1
+position = Vector2(152, -12)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("bush")
+
+[node name="Platform4" type="Node2D" parent="Terrain"]
+position = Vector2(448, 248)
+
+[node name="Tile0" type="Sprite2D" parent="Terrain/Platform4"]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile1" type="Sprite2D" parent="Terrain/Platform4"]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile2" type="Sprite2D" parent="Terrain/Platform4"]
+texture_filter = 1
+position = Vector2(160, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Bush" type="Sprite2D" parent="Terrain/Platform4"]
+texture_filter = 1
+position = Vector2(152, -12)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("bush")
+
+[node name="Platform5" type="Node2D" parent="Terrain"]
+position = Vector2(768, 512)
+
+[node name="Tile0" type="Sprite2D" parent="Terrain/Platform5"]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile1" type="Sprite2D" parent="Terrain/Platform5"]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile2" type="Sprite2D" parent="Terrain/Platform5"]
+texture_filter = 1
+position = Vector2(160, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Bush" type="Sprite2D" parent="Terrain/Platform5"]
+texture_filter = 1
+position = Vector2(152, -12)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("bush")
+
+[node name="Platform6" type="Node2D" parent="Terrain"]
+position = Vector2(960, 424)
+
+[node name="Tile0" type="Sprite2D" parent="Terrain/Platform6"]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile1" type="Sprite2D" parent="Terrain/Platform6"]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Tile2" type="Sprite2D" parent="Terrain/Platform6"]
+texture_filter = 1
+position = Vector2(160, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("grass")
+
+[node name="Bush" type="Sprite2D" parent="Terrain/Platform6"]
+texture_filter = 1
+position = Vector2(152, -12)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("bush")
+
+[node name="BlockLeft" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(58, 576)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("face_block")
+
+[node name="BlockRight" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1102, 584)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("face_block")
+
+[node name="FaceBlock1" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(480, 544)
+scale = Vector2(2, 2)
+texture = ExtResource("face_block")
+
+[node name="FaceBlock2" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(544, 544)
+scale = Vector2(2, 2)
+texture = ExtResource("face_block")
+
+[node name="FaceBlock3" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(608, 544)
+scale = Vector2(2, 2)
+texture = ExtResource("face_block")
+
+[node name="FaceBlock4" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1024, 544)
+scale = Vector2(2, 2)
+texture = ExtResource("face_block")
+
+[node name="FaceBlock5" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1088, 544)
+scale = Vector2(2, 2)
+texture = ExtResource("face_block")
+
+[node name="Scenery" type="Node2D" parent="."]
+editor_description = "Trees, house, bushes, sign - decoration only, no save nodes."
+
+[node name="Tree" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(372, 512)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("tree")
+
+[node name="Pine" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(972, 494)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("pine")
+
+[node name="House" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(70, 516)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("house")
+
+[node name="Signpost" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(150, 584)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("sign")
+
+[node name="Shrooms" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(452, 608)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("shrooms")
+
+[node name="Rock" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(640, 610)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("rock")
+
+[node name="BushLeft" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(262, 596)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("bush")
+
+[node name="BushRight" type="Sprite2D" parent="Scenery"]
+texture_filter = 1
+position = Vector2(812, 596)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("bush")
+
+[node name="Structures" type="Node2D" parent="."]
+editor_description = "Chest / tower door / castle gate / checkpoint / spikes. Each is its own scene in scenes/objects/ with SaveFlagWatcher (or SaveTrigger) children inside - open them and look at the Inspector."
+
+[node name="Chest" parent="Structures" instance=ExtResource("chest")]
+position = Vector2(224, 512)
+
+[node name="TowerDoor" parent="Structures" instance=ExtResource("tower_door")]
+position = Vector2(736, 624)
+
+[node name="CastleGate" parent="Structures" instance=ExtResource("castle_gate")]
+position = Vector2(1216, 624)
+
+[node name="CheckpointFlag" parent="Structures" instance=ExtResource("checkpoint")]
+position = Vector2(660, 624)
+
+[node name="SpikePlant" parent="Structures" instance=ExtResource("spike_plant")]
+position = Vector2(896, 624)
+
+[node name="Collectibles" type="Node2D" parent="."]
+editor_description = "Cherries (+5 each, SaveProperties per instance below) and gems (any 3 of 5, flag per instance)."
+
+[node name="Cherries" type="Node2D" parent="Collectibles"]
+
+[node name="Cherry1" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(176, 584)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry1"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000005"
+
+[node name="Cherry2" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(416, 584)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry2"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000006"
+
+[node name="Cherry3" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(480, 368)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry3"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000007"
+
+[node name="Cherry4" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(640, 368)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry4"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000008"
+
+[node name="Cherry5" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(256, 288)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry5"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000009"
+
+[node name="Cherry6" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(544, 200)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry6"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000010"
+
+[node name="Cherry7" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(816, 456)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry7"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000011"
+
+[node name="Cherry8" parent="Collectibles/Cherries" instance=ExtResource("cherry")]
+position = Vector2(1008, 368)
+
+[node name="SaveCherryCollected" type="Node" parent="Collectibles/Cherries/Cherry8"]
+editor_description = "SaveProperties: saves this cherry's visible, so a collected cherry stays collected. Added here in the level (not in cherry.tscn) so every instance has its own unique UUID."
+script = ExtResource("save_props")
+properties = PackedStringArray("visible")
+uuid = "de00a001-0000-4000-8000-000000000012"
+
+[node name="Gems" type="Node2D" parent="Collectibles"]
+
+[node name="Gem1" parent="Collectibles/Gems" instance=ExtResource("gem")]
+position = Vector2(352, 456)
+flag = "lantern_1"
+
+[node name="Gem2" parent="Collectibles/Gems" instance=ExtResource("gem")]
+position = Vector2(576, 368)
+flag = "lantern_2"
+
+[node name="Gem3" parent="Collectibles/Gems" instance=ExtResource("gem")]
+position = Vector2(288, 280)
+flag = "lantern_3"
+
+[node name="Gem4" parent="Collectibles/Gems" instance=ExtResource("gem")]
+position = Vector2(864, 456)
+flag = "lantern_4"
+
+[node name="Gem5" parent="Collectibles/Gems" instance=ExtResource("gem")]
+position = Vector2(1056, 368)
+flag = "lantern_5"
+
+[node name="Crates" type="Node2D" parent="."]
+editor_description = "Pushable crates. Each instance carries its own SaveCratePosition (SaveProperties: position, unique UUID) added here in the level."
+
+[node name="Crate1" parent="Crates" instance=ExtResource("crate")]
+position = Vector2(320, 596)
+
+[node name="SaveCratePosition" type="Node" parent="Crates/Crate1"]
+editor_description = "SaveProperties: remembers this crate's position. Unique UUID per crate - this node is the whole setup."
+script = ExtResource("save_props")
+properties = PackedStringArray("position")
+uuid = "de00a001-0000-4000-8000-000000000002"
+
+[node name="Crate2" parent="Crates" instance=ExtResource("crate")]
+position = Vector2(512, 396)
+
+[node name="SaveCratePosition" type="Node" parent="Crates/Crate2"]
+editor_description = "SaveProperties: remembers this crate's position. Unique UUID per crate - this node is the whole setup."
+script = ExtResource("save_props")
+properties = PackedStringArray("position")
+uuid = "de00a001-0000-4000-8000-000000000003"
+
+[node name="Crate3" parent="Crates" instance=ExtResource("crate")]
+position = Vector2(1024, 396)
+
+[node name="SaveCratePosition" type="Node" parent="Crates/Crate3"]
+editor_description = "SaveProperties: remembers this crate's position. Unique UUID per crate - this node is the whole setup."
+script = ExtResource("save_props")
+properties = PackedStringArray("position")
+uuid = "de00a001-0000-4000-8000-000000000004"
+
+[node name="Enemies" type="Node2D" parent="."]
+editor_description = "SunnyLand critters (eagle/opossum/frog) - decoration, no save nodes."
+
+[node name="Eagle" parent="Enemies" instance=ExtResource("eagle")]
+position = Vector2(612, 196)
+
+[node name="Opossum" parent="Enemies" instance=ExtResource("opossum")]
+position = Vector2(652, 596)
+
+[node name="Frog" parent="Enemies" instance=ExtResource("frog")]
+position = Vector2(560, 596)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+editor_description = "The fox hero (actors/player.tscn). Its SavePlayerPosition child saves the position."
+position = Vector2(112, 624)
+
+[node name="Effects" type="Node2D" parent="."]
+editor_description = "One-shot particle bursts, restarted by level_1.gd on pickups/hurt/win."
+
+[node name="PickupBurst" type="CPUParticles2D" parent="Effects"]
+emitting = false
+amount = 16
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, -1)
+spread = 180
+gravity = Vector2(0, 320)
+initial_velocity_min = 93.50000000000001
+initial_velocity_max = 170
+scale_amount_min = 2.5
+scale_amount_max = 5
+color = Color(1, 0.45, 0.45, 1)
+
+[node name="GemBurst" type="CPUParticles2D" parent="Effects"]
+emitting = false
+amount = 26
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, -1)
+spread = 180
+gravity = Vector2(0, 320)
+initial_velocity_min = 121.00000000000001
+initial_velocity_max = 220
+scale_amount_min = 2.5
+scale_amount_max = 5
+color = Color(0.45, 0.85, 1, 1)
+
+[node name="HurtBurst" type="CPUParticles2D" parent="Effects"]
+emitting = false
+amount = 18
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, -1)
+spread = 180
+gravity = Vector2(0, 320)
+initial_velocity_min = 104.50000000000001
+initial_velocity_max = 190
+scale_amount_min = 2.5
+scale_amount_max = 5
+color = Color(0.9412, 0.2941, 0.2431, 1)
+
+[node name="ConfettiBurst" type="CPUParticles2D" parent="Effects"]
+emitting = false
+amount = 80
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, -1)
+spread = 180
+gravity = Vector2(0, 320)
+initial_velocity_min = 165.0
+initial_velocity_max = 300
+scale_amount_min = 2.5
+scale_amount_max = 5
+color = Color(1, 0.851, 0.302, 1)
+color_ramp = SubResource("GradientTexture1D_ramp")
+
+[node name="UI" type="CanvasLayer" parent="."]
+editor_description = "In-level UI layer: HUD + hurt flash. Pause/settings/win overlays are NOT here - game.gd instances them on demand."
+
+[node name="HUD" parent="UI" instance=ExtResource("hud")]
+editor_description = "HUD scene (ui/hud.tscn), fed by level_1.gd."
+
+[node name="HurtFlash" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(1, 1, 1, 0)
+color = Color(0.9098, 0.2275, 0.1882, 1)
+mouse_filter = 2

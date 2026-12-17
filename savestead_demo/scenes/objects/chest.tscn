@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/gem_1.png" id="1_gem_yellow"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/cherry_1.png" id="2_coin_gold"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_flag_watcher.gd" id="3_save_flag_watcher"]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="4_sunny_vale_theme"]
+
+[node name="Chest" type="Node2D"]
+editor_description = "ROLE: treasure chest. SaveFlagWatcher children swap ClosedLid/OpenLid on flag 'chest_open' - no polling code."
+
+[node name="Shadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(40, 0, 38.997, 8.901, 36.039, 17.355, 31.273, 24.94, 24.94, 31.273, 17.355, 36.039, 8.901, 38.997, 0., 40, -8.901, 38.997, -17.355, 36.039, -24.94, 31.273, -31.273, 24.94, -36.039, 17.355, -38.997, 8.901, -40, 0., -38.997, -8.901, -36.039, -17.355, -31.273, -24.94, -24.94, -31.273, -17.355, -36.039, -8.901, -38.997, -0., -40, 8.901, -38.997, 17.355, -36.039, 24.94, -31.273, 31.273, -24.94, 36.039, -17.355, 38.997, -8.901)
+color = Color(0.1020, 0.3490, 0.1882, 0.28)
+position = Vector2(0, 3)
+scale = Vector2(1, 0.26)
+
+[node name="OpenLid" type="Node2D" parent="."]
+visible = false
+
+[node name="Glow" type="Polygon2D" parent="OpenLid"]
+polygon = PackedVector2Array(42, 0, 40.947, 9.346, 37.841, 18.223, 32.837, 26.187, 26.187, 32.837, 18.223, 37.841, 9.346, 40.947, 0., 42, -9.346, 40.947, -18.223, 37.841, -26.187, 32.837, -32.837, 26.187, -37.841, 18.223, -40.947, 9.346, -42, 0., -40.947, -9.346, -37.841, -18.223, -32.837, -26.187, -26.187, -32.837, -18.223, -37.841, -9.346, -40.947, -0., -42, 9.346, -40.947, 18.223, -37.841, 26.187, -32.837, 32.837, -26.187, 37.841, -18.223, 40.947, -9.346)
+color = Color(1.0000, 0.8510, 0.3020, 0.28)
+position = Vector2(0, -40)
+
+[node name="Gem" type="Sprite2D" parent="OpenLid"]
+position = Vector2(-15, -46)
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("1_gem_yellow")
+
+[node name="Cherry" type="Sprite2D" parent="OpenLid"]
+position = Vector2(15, -50)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("2_coin_gold")
+
+[node name="Lid" type="Polygon2D" parent="OpenLid"]
+polygon = PackedVector2Array(-34, -36, -54, -70, 14, -78, 30, -42)
+color = Color(0.6196, 0.3804, 0.1843, 1)
+
+[node name="ShowWhenOpen" type="Node" parent="OpenLid"]
+script = ExtResource("3_save_flag_watcher")
+flag = "chest_open"
+when_met = 1
+when_not_met = 2
+
+[node name="ClosedLid" type="Node2D" parent="."]
+
+[node name="Lid" type="Polygon2D" parent="ClosedLid"]
+polygon = PackedVector2Array(-37, -36., -36.438, -42.425, -34.769, -48.655, -32.043, -54.5, -28.344, -59.783, -23.783, -64.344, -18.5, -68.043, -12.655, -70.769, -6.425, -72.438, -0., -73, 6.425, -72.438, 12.655, -70.769, 18.5, -68.043, 23.783, -64.344, 28.344, -59.783, 32.043, -54.5, 34.769, -48.655, 36.438, -42.425, 37, -36.)
+color = Color(0.6980, 0.4353, 0.2078, 1)
+
+[node name="LidBand" type="Polygon2D" parent="ClosedLid"]
+polygon = PackedVector2Array(-7, -74, 7, -74, 7, -36, -7, -36)
+color = Color(0.9608, 0.7216, 0.2392, 1)
+
+[node name="HideWhenOpen" type="Node" parent="ClosedLid"]
+script = ExtResource("3_save_flag_watcher")
+flag = "chest_open"
+when_met = 2
+when_not_met = 1
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-37, -38, 37, -38, 37, 0, -37, 0)
+color = Color(0.6980, 0.4353, 0.2078, 1)
+
+[node name="BodyBand" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-37, -38, 37, -38, 37, -29, -37, -29)
+color = Color(0.9608, 0.7216, 0.2392, 1)
+
+[node name="LockPlate" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-8, -42, 8, -42, 8, -18, -8, -18)
+color = Color(0.9843, 0.8235, 0.3020, 1)
+
+[node name="Keyhole" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(4.5, 0, 4.387, 1.001, 4.054, 1.952, 3.518, 2.806, 2.806, 3.518, 1.952, 4.054, 1.001, 4.387, 0., 4.5, -1.001, 4.387, -1.952, 4.054, -2.806, 3.518, -3.518, 2.806, -4.054, 1.952, -4.387, 1.001, -4.5, 0., -4.387, -1.001, -4.054, -1.952, -3.518, -2.806, -2.806, -3.518, -1.952, -4.054, -1.001, -4.387, -0., -4.5, 1.001, -4.387, 1.952, -4.054, 2.806, -3.518, 3.518, -2.806, 4.054, -1.952, 4.387, -1.001)
+color = Color(0.1137, 0.2275, 0.1569, 1)
+position = Vector2(0, -31)
+
+[node name="Prompt" type="PanelContainer" parent="."]
+visible = false
+theme = ExtResource("4_sunny_vale_theme")
+theme_type_variation = &"PillPanel"
+offset_left = -85
+offset_top = -128
+offset_right = 85
+offset_bottom = -88
+
+[node name="Label" type="Label" parent="Prompt"]
+theme_type_variation = &"PillLabel"
+text = "E — open chest"
+horizontal_alignment = 1
+vertical_alignment = 1

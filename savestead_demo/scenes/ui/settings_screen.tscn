@@ -1,0 +1,153 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="1_sunny_vale_theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/settings_screen.gd" id="2_settings_screen"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_back.png" id="3_icon_back"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_setting_control.gd" id="4_save_setting_control"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_folder_button.gd" id="5_save_folder_button"]
+
+[node name="SettingsScreen" type="Control"]
+texture_filter = 1
+editor_description = "ROLE: settings overlay. Each control carries a SaveSettingControl child (SaveVolumeSetting / SaveShakeSetting / SaveFullscreenSetting) that persists it outside the save slots; the folder row is two SaveFolderButton nodes. game.gd only applies volume/fullscreen."
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sunny_vale_theme")
+script = ExtResource("2_settings_screen")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0706, 0.1608, 0.1804, 0.5)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(580, 0)
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"HeadingLabel"
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"SubtitleLabel"
+text = "Saved outside your slots — kept after quitting."
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Center/Panel/VBox"]
+
+[node name="VolumeRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="VolumeLabel" type="Label" parent="Center/Panel/VBox/VolumeRow"]
+theme_type_variation = &"BodyLabel"
+text = "Volume"
+custom_minimum_size = Vector2(130, 0)
+
+[node name="VolumeSlider" type="HSlider" parent="Center/Panel/VBox/VolumeRow"]
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100
+value = 80
+
+[node name="SaveVolumeSetting" type="Node" parent="Center/Panel/VBox/VolumeRow/VolumeSlider"]
+script = ExtResource("4_save_setting_control")
+key = "demo_volume"
+default_number = 80.0
+
+[node name="VolumeValue" type="Label" parent="Center/Panel/VBox/VolumeRow"]
+theme_type_variation = &"BodyLabel"
+text = "80%"
+horizontal_alignment = 2
+custom_minimum_size = Vector2(58, 0)
+
+[node name="ShakeRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="ShakeRowLabel" type="Label" parent="Center/Panel/VBox/ShakeRow"]
+theme_type_variation = &"BodyLabel"
+text = "Screen shake"
+custom_minimum_size = Vector2(130, 0)
+
+[node name="Spacer" type="Control" parent="Center/Panel/VBox/ShakeRow"]
+size_flags_horizontal = 3
+
+[node name="ShakeCheck" type="CheckBox" parent="Center/Panel/VBox/ShakeRow"]
+text = ""
+
+[node name="SaveShakeSetting" type="Node" parent="Center/Panel/VBox/ShakeRow/ShakeCheck"]
+script = ExtResource("4_save_setting_control")
+key = "demo_shake"
+default_bool = true
+
+[node name="FullscreenRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="FullscreenRowLabel" type="Label" parent="Center/Panel/VBox/FullscreenRow"]
+theme_type_variation = &"BodyLabel"
+text = "Fullscreen"
+custom_minimum_size = Vector2(130, 0)
+
+[node name="Spacer" type="Control" parent="Center/Panel/VBox/FullscreenRow"]
+size_flags_horizontal = 3
+
+[node name="FullscreenCheck" type="CheckBox" parent="Center/Panel/VBox/FullscreenRow"]
+text = ""
+
+[node name="SaveFullscreenSetting" type="Node" parent="Center/Panel/VBox/FullscreenRow/FullscreenCheck"]
+script = ExtResource("4_save_setting_control")
+key = "demo_fullscreen"
+default_bool = false
+
+[node name="FolderRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+
+[node name="ChooseFolderButton" type="Button" parent="Center/Panel/VBox/FolderRow"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "Choose save folder…"
+theme_type_variation = &"GhostButton"
+script = ExtResource("5_save_folder_button")
+
+[node name="DefaultFolderButton" type="Button" parent="Center/Panel/VBox/FolderRow"]
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "Use default folder"
+theme_type_variation = &"GhostButton"
+script = ExtResource("5_save_folder_button")
+reset_instead = true
+
+[node name="Separator2" type="HSeparator" parent="Center/Panel/VBox"]
+
+[node name="LiveInfo" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"SmallLabel"
+text = "Live editing is a Full-edition editor feature: run this demo in Full, open the Savestead panel's Live tab, and edit custom.player.health, custom.player.coins, custom.inventory or flags.gate_open while you play. The next save persists the edit."
+autowrap_mode = 2
+
+[node name="SettingsBackButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 50)
+size_flags_horizontal = 3
+text = "Back"
+theme_type_variation = &"GhostButton"
+icon = ExtResource("3_icon_back")
+
+[connection signal="pressed" from="Center/Panel/VBox/SettingsBackButton" to="." method="emit_signal" binds=["back_pressed"]]
+
+[connection signal="value_changed" from="Center/Panel/VBox/VolumeRow/VolumeSlider/SaveVolumeSetting" to="." method="_on_volume_setting_changed"]
+
+[connection signal="value_changed" from="Center/Panel/VBox/FullscreenRow/FullscreenCheck/SaveFullscreenSetting" to="." method="_on_fullscreen_setting_changed"]

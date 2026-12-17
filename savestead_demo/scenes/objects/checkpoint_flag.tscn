@@ -1,0 +1,113 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/flag_a.png" id="1_flag_yellow_a"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_flag_watcher.gd" id="2_save_flag_watcher"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/props/flag_b.png" id="3_flag_yellow_b"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_trigger.gd" id="6_save_trigger"]
+
+[sub_resource type="Animation" id="Animation_4_wave"]
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WaitingFlag/Sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.45, 0.9), "transitions": PackedFloat32Array(-2, -2, -2), "update": 0, "values": [-0.06, 0.08, -0.06]}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ReachedFlag/Sprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.45, 0.9), "transitions": PackedFloat32Array(-2, -2, -2), "update": 0, "values": [-0.06, 0.08, -0.06]}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ReachedFlag/Sprite:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.45, 0.9), "transitions": PackedFloat32Array(-2, -2, -2), "update": 0, "values": [Vector2(0.406, 0.406), Vector2(0.36, 0.406), Vector2(0.406, 0.406)]}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ReachedFlag/Sprite:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0, 0.45), "transitions": PackedFloat32Array(-2, -2), "update": 0, "values": [ExtResource("1_flag_yellow_a"), ExtResource("3_flag_yellow_b")]}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WaitingFlag/Sprite:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0, 0.45), "transitions": PackedFloat32Array(-2, -2), "update": 0, "values": [ExtResource("1_flag_yellow_a"), ExtResource("3_flag_yellow_b")]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5_lib"]
+_data = {"wave": SubResource("Animation_4_wave")}
+
+[node name="CheckpointFlag" type="Node2D"]
+editor_description = "ROLE: checkpoint. The SaveCheckpointTrigger child is a SaveTrigger node (CHECKPOINT, manual): level_1.gd calls trigger() when crossed. Watchers light the flag on 'checkpoint_reached'."
+
+[node name="BaseRing" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(34, 0, 33.148, 7.566, 30.633, 14.752, 26.582, 21.199, 21.199, 26.582, 14.752, 30.633, 7.566, 33.148, 0., 34, -7.566, 33.148, -14.752, 30.633, -21.199, 26.582, -26.582, 21.199, -30.633, 14.752, -33.148, 7.566, -34, 0., -33.148, -7.566, -30.633, -14.752, -26.582, -21.199, -21.199, -26.582, -14.752, -30.633, -7.566, -33.148, -0., -34, 7.566, -33.148, 14.752, -30.633, 21.199, -26.582, 26.582, -21.199, 30.633, -14.752, 33.148, -7.566)
+color = Color(1.0000, 1.0000, 1.0000, 0.35)
+position = Vector2(0, 2)
+scale = Vector2(1, 0.3)
+
+[node name="Pole" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-3, -118, 3, -118, 3, 0, -3, 0)
+color = Color(0.5412, 0.3529, 0.1686, 1)
+
+[node name="PoleTop" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(7, 0, 6.824, 1.558, 6.307, 3.037, 5.473, 4.364, 4.364, 5.473, 3.037, 6.307, 1.558, 6.824, 0., 7, -1.558, 6.824, -3.037, 6.307, -4.364, 5.473, -5.473, 4.364, -6.307, 3.037, -6.824, 1.558, -7, 0., -6.824, -1.558, -6.307, -3.037, -5.473, -4.364, -4.364, -5.473, -3.037, -6.307, -1.558, -6.824, -0., -7, 1.558, -6.824, 3.037, -6.307, 4.364, -5.473, 5.473, -4.364, 6.307, -3.037, 6.824, -1.558)
+color = Color(1.0000, 0.8510, 0.3020, 1)
+position = Vector2(0, -120)
+
+[node name="WaitingFlag" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="WaitingFlag"]
+position = Vector2(26, -102)
+scale = Vector2(0.406, 0.406)
+texture = ExtResource("1_flag_yellow_a")
+modulate = Color(1.0000, 0.9137, 0.6588, 0.95)
+
+[node name="HideWhenReached" type="Node" parent="WaitingFlag"]
+script = ExtResource("2_save_flag_watcher")
+flag = "checkpoint_reached"
+when_met = 2
+when_not_met = 1
+
+[node name="ReachedFlag" type="Node2D" parent="."]
+visible = false
+
+[node name="Glow" type="Polygon2D" parent="ReachedFlag"]
+polygon = PackedVector2Array(46, 0, 44.847, 10.236, 41.445, 19.959, 35.964, 28.681, 28.681, 35.964, 19.959, 41.445, 10.236, 44.847, 0., 46, -10.236, 44.847, -19.959, 41.445, -28.681, 35.964, -35.964, 28.681, -41.445, 19.959, -44.847, 10.236, -46, 0., -44.847, -10.236, -41.445, -19.959, -35.964, -28.681, -28.681, -35.964, -19.959, -41.445, -10.236, -44.847, -0., -46, 10.236, -44.847, 19.959, -41.445, 28.681, -35.964, 35.964, -28.681, 41.445, -19.959, 44.847, -10.236)
+color = Color(1.0000, 0.8510, 0.3020, 0.26)
+position = Vector2(24, -100)
+
+[node name="Sprite" type="Sprite2D" parent="ReachedFlag"]
+position = Vector2(26, -102)
+scale = Vector2(0.406, 0.406)
+texture = ExtResource("1_flag_yellow_a")
+
+[node name="ShowWhenReached" type="Node" parent="ReachedFlag"]
+script = ExtResource("2_save_flag_watcher")
+flag = "checkpoint_reached"
+when_met = 1
+when_not_met = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("AnimationLibrary_5_lib")}
+autoplay = &"wave"
+
+[node name="SaveCheckpointTrigger" type="Node" parent="."]
+script = ExtResource("6_save_trigger")
+trigger_mode = 0
+trigger_action = 2
+checkpoint_position = Vector2(660, 624)
+checkpoint_data = {"area": "tower"}

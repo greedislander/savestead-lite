@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/eagle_1.png" id="f0"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/eagle_2.png" id="f1"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/eagle_3.png" id="f2"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/enemies/eagle_4.png" id="f3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_critter"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("f0")}, {"duration": 1.0, "texture": ExtResource("f1")}, {"duration": 1.0, "texture": ExtResource("f2")}, {"duration": 1.0, "texture": ExtResource("f3")}], "loop": true, "name": &"fly", "speed": 10.0}]
+
+[sub_resource type="Animation" id="Animation_flight"]
+length = 7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 1.75, 3.5, 5.25, 7), "transitions": PackedFloat32Array(-2, -2, -2, -2, -2), "update": 0, "values": [Vector2(-130, 0), Vector2(-40, -26), Vector2(60, 6), Vector2(130, -18), Vector2(-130, 0)]}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0, 3.49, 3.5, 7), "transitions": PackedFloat32Array(-2, -2, -2, -2), "update": 0, "values": [false, false, true, true]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_critter"]
+_data = {"flight": SubResource("Animation_flight")}
+
+[node name="Eagle" type="Node2D"]
+editor_description = "ROLE: flying critter decoration (SunnyLand eagle). Flight path is the AnimationPlayer; no save nodes."
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2.0, 2.0)
+sprite_frames = SubResource("SpriteFrames_critter")
+animation = &"fly"
+autoplay = &"fly"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("AnimationLibrary_critter")}
+autoplay = &"flight"

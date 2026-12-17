@@ -1,0 +1,123 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="1_sunny_vale_theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/pause_screen.gd" id="2_pause_screen"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_play.png" id="3_icon_play"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_save.png" id="4_icon_save"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_restore.png" id="5_icon_restore"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_slots.png" id="6_icon_slots"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_settings.png" id="7_icon_settings"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_quit.png" id="8_icon_quit"]
+
+[ext_resource type="Script" path="res://addons/save_slots/save_action.gd" id="9_save_action"]
+
+[node name="PauseScreen" type="Control"]
+texture_filter = 1
+editor_description = "ROLE: pause overlay over the level (instanced on demand). Save Now is run by its SaveNowAction child (SaveAction: Save the game, slot -1 = the slot being played); game.gd only closes the pause on its succeeded signal. No in-game Live panel on purpose: Live editing is the editor Savestead panel Live tab."
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sunny_vale_theme")
+script = ExtResource("2_pause_screen")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0706, 0.1608, 0.1804, 0.5)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(440, 0)
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"HeadingLabel"
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"SubtitleLabel"
+text = "Sunny Vale"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Center/Panel/VBox"]
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+text = "Resume"
+theme_type_variation = &"AccentButton"
+icon = ExtResource("3_icon_play")
+
+[node name="SaveNowButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+text = "Save Now"
+icon = ExtResource("4_icon_save")
+
+[node name="SaveNowAction" type="Node" parent="Center/Panel/VBox/SaveNowButton"]
+script = ExtResource("9_save_action")
+what_to_do = 1
+slot_number = -1
+save_even_away_from_save_points = true
+
+[node name="QuickLoadButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+text = "Quick Load"
+icon = ExtResource("5_icon_restore")
+
+[node name="PauseSlotsButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+text = "Save Slots"
+icon = ExtResource("6_icon_slots")
+
+[node name="PauseSettingsButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+text = "Settings"
+icon = ExtResource("7_icon_settings")
+
+[node name="QuitMenuButton" type="Button" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+text = "Save & Main Menu"
+theme_type_variation = &"GhostButton"
+icon = ExtResource("8_icon_quit")
+
+[node name="LiveTip" type="Label" parent="Center/Panel/VBox"]
+theme_type_variation = &"SmallLabel"
+text = "Tip: in the Full edition, edit this game live from the editor's Savestead Live tab."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="Center/Panel/VBox/ResumeButton" to="." method="emit_signal" binds=["resume_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/QuickLoadButton" to="." method="emit_signal" binds=["load_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/PauseSlotsButton" to="." method="emit_signal" binds=["slots_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/PauseSettingsButton" to="." method="emit_signal" binds=["settings_pressed"]]
+
+[connection signal="pressed" from="Center/Panel/VBox/QuitMenuButton" to="." method="emit_signal" binds=["quit_menu_pressed"]]

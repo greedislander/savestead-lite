@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://savestead_demo/themes/sunny_vale_theme.tres" id="theme"]
+
+[ext_resource type="Script" path="res://savestead_demo/scripts/ui/toast.gd" id="toast_script"]
+
+[ext_resource type="Texture2D" path="res://savestead_demo/assets/ui/icon_check.png" id="check"]
+
+[node name="Toast" type="Control"]
+texture_filter = 1
+editor_description = "ROLE: save/load notification pill, owned by game.gd in the OverlayLayer so it shows over the menu, overlays and the level alike. game.gd calls show_toast(text, icon)."
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("toast_script")
+
+[node name="ToastPill" type="PanelContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -260
+offset_top = -118
+offset_right = 260
+offset_bottom = -70
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"ToastPill"
+
+[node name="Row" type="HBoxContainer" parent="ToastPill"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ToastIcon" type="TextureRect" parent="ToastPill/Row"]
+custom_minimum_size = Vector2(26, 26)
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ToastLabel" type="Label" parent="ToastPill/Row"]
+theme_type_variation = &"ToastLabel"
+text = ""
