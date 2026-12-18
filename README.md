@@ -111,4 +111,4 @@ support@savestead.tech, or open an issue here.
 MIT. See [LICENSE](LICENSE). The licence covers this Lite edition;
 the Full edition is sold separately.
 
-Made by gon44.
+Made by greedislander.

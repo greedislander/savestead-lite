@@ -63,4 +63,4 @@ verified.
 
 Support: support@savestead.tech
 
-Made by gon44.
+Made by greedislander.
