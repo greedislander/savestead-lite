@@ -13,7 +13,7 @@ backup.
 
 ![Save Inspector in the Godot editor](addons/save_slots/docs/images/save-inspector.webp)
 
-**Download:** [Savestead Lite 1.0 (.zip)](https://github.com/youssefkml/savestead-lite/releases/tag/v1.0)
+**Download:** [Savestead Lite 1.0 (.zip)](https://github.com/greedislander/savestead-lite/releases/tag/v1.0)
 — or clone this repo and open it in Godot to play the demo first.
 
 ## What you get
